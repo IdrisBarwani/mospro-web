@@ -1,0 +1,306 @@
+---
+import { categories, type Product } from '../../data/products';
+import { estimate, formatMoney } from '../../lib/estimate';
+import { whatsappUrl } from '../../lib/wa';
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+const init = estimate(
+  p.slug,
+  1.2,
+  1.5,
+  1,
+  p.options.map((o) => o.choices[0]),
+);
+const draft = whatsappUrl(
+  'Hello MOSPRO, I would like a quote for ' +
+    p.name +
+    '.\nPage: ' + import.meta.env.PUBLIC_SITE_ORIGIN + '/products/' +
+    p.slug +
+    '/',
+);
+---
+
+<section
+  id="estimate"
+  class="estimator"
+  data-estimator
+  data-slug={p.slug}
+  data-name={p.name}
+>
+  <div class="estimate-top">
+    <span class="cat-label">Your opening</span>
+    <span class="estimate-icon" aria-hidden="true">
+      ↔
+    </span>
+  </div>
+  <h2>Measure your space</h2>
+  <div class="est-options">
+    <label>
+      Opening
+      <select name="application">
+        {p.categories.map((c) => (
+          <option value={c}>{categories[c].name}</option>
+        ))}
+      </select>
+    </label>
+    {p.options.map(({ label, choices }, i) => (
+      <label>
+        {label}
+        <select data-choice name={'choice' + i}>
+          {choices.map((c) => (
+            <option>{c}</option>
+          ))}
+        </select>
+      </label>
+    ))}
+  </div>
+  <div class="est-measure">
+    {['width', 'height'].map((key, i) => (
+      <div class="dimension">
+        <label for={'dim-' + key}>{i ? 'Height' : 'Width'}</label>
+        <div class="dimension-input">
+          <input
+            id={'dim-' + key}
+            name={key}
+            type="number"
+            inputmode="decimal"
+            min=".01"
+            step=".01"
+            value={i ? '1.50' : '1.20'}
+            aria-label={(i ? 'Height' : 'Width') + ' in metres'}
+          />
+          <span>m</span>
+        </div>
+        <input
+          type="range"
+          min=".25"
+          max="6"
+          step=".05"
+          data-dim={key}
+          value={i ? '1.50' : '1.20'}
+          aria-label={'Adjust ' + key + ' in metres'}
+        />
+      </div>
+    ))}
+  </div>
+  <div class="est-detail">
+    <label>
+      Identical openings{' '}
+      <input
+        type="number"
+        name="quantity"
+        min="1"
+        max="1000"
+        step="1"
+        value="1"
+        inputmode="numeric"
+      />
+    </label>
+    <span data-area>1.80 m² each</span>
+  </div>
+  <div class="est-summary" aria-live="polite" aria-atomic="true">
+    <span data-status>{init.status}</span>
+    <strong data-price>
+      {init.amount === null
+        ? 'Please request a quote'
+        : formatMoney(init.amount)}
+    </strong>
+    <small data-basis>Installation and tax to be confirmed.</small>
+  </div>
+  <a
+    class="cat-btn wa-btn"
+    href={draft}
+    data-est-wa
+    target="_blank"
+    rel="noopener"
+  >
+    Ask for this quote <span aria-hidden="true">↗</span>
+  </a>
+  <small class="est-note">Opens a WhatsApp draft with your selections.</small>
+  <div class="estimate-strip" hidden data-est-strip>
+    <div>
+      <small data-strip-label>{init.status}</small>
+      <b data-strip-price>
+        {init.amount === null ? 'Please quote' : formatMoney(init.amount)}
+      </b>
+    </div>
+    <a data-est-wa href={draft} target="_blank" rel="noopener">
+      WhatsApp ↗
+    </a>
+  </div>
+</section>
+<script>
+  import { estimate, formatMoney } from '../../lib/estimate';
+  import { whatsappUrl } from '../../lib/wa';
+  import { categories, type Category } from '../../data/products';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-estimator]')) {
+    const get = <T extends HTMLElement = HTMLElement>(s: string) =>
+      el.querySelector<T>(s)!;
+    const input = (n: string) => get<HTMLInputElement>('[name="' + n + '"]');
+    const slug = el.dataset.slug!,
+      name = el.dataset.name!,
+      storageKey = 'mospro:estimate:' + slug;
+    const selectors = [
+      ...el.querySelectorAll<HTMLSelectElement>('select[data-choice]'),
+    ];
+    const app = get<HTMLSelectElement>('[name=application]');
+    const fields = [
+      app,
+      ...selectors,
+      input('width'),
+      input('height'),
+      input('quantity'),
+    ];
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+      for (const field of fields)
+        if (
+          typeof saved[field.name] === 'string' &&
+          (!(field instanceof HTMLSelectElement) ||
+            [...field.options].some((opt) => opt.value === saved[field.name]))
+        )
+          field.value = saved[field.name];
+    } catch {}
+    const query = new URLSearchParams(location.search).get('application');
+    if (query && [...app.options].some((o) => o.value === query))
+      app.value = query;
+    const update = () => {
+      const w = Number(input('width').value),
+        h = Number(input('height').value),
+        q = Number(input('quantity').value);
+      const valid = [input('width'), input('height'), input('quantity')].every(
+        (i) => i.value !== '' && i.checkValidity(),
+      );
+      for (const field of ['width', 'height']) {
+        const range = get<HTMLInputElement>('input[data-dim="' + field + '"]');
+        range.value = input(field).value;
+      }
+      const rolling =
+        selectors[0]?.querySelector<HTMLOptionElement>(
+          'option[value="Roll-up window blind"]',
+        ) ||
+        [...(selectors[0]?.options || [])].find(
+          (o) => o.value === 'Roll-up window blind',
+        );
+      if (rolling) {
+        rolling.disabled = app.value !== 'windows';
+        if (rolling.disabled && rolling.selected)
+          selectors[0].selectedIndex = 0;
+      }
+      const choices = selectors.map((o) => o.value);
+      const demo = document.querySelector<HTMLElement>('[data-operation]');
+      if (demo) {
+        demo.dataset.orientation = choices.includes('Roll-up window blind')
+          ? 'vertical'
+          : 'horizontal';
+        demo.dataset.panel = choices.includes('Opaque')
+          ? 'opaque'
+          : 'transparent';
+        demo.dataset.stack = choices.includes('Right') ? 'right' : 'left';
+        demo.dataset.meshColour = choices[0].toLowerCase();
+        demo.dataset.fabric = choices.includes('Shading fabric')
+          ? 'shade'
+          : 'mesh';
+      }
+      const out = w < 0.25 || h < 0.25 || w > 6 || h > 6;
+      const result = estimate(slug, w, h, q, choices, out || !valid);
+      const display =
+        result.amount === null ? 'Please quote' : formatMoney(result.amount);
+      const label = valid
+        ? result.status
+        : 'Check your dimensions and quantity';
+      get('[data-status]').textContent = label;
+      get('[data-price]').textContent = valid ? display : '—';
+      get('[data-strip-label]').textContent = label;
+      get('[data-strip-price]').textContent = valid ? display : '—';
+      get('[data-area]').textContent =
+        w > 0 && h > 0
+          ? result.area.toLocaleString('en-KE', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 4,
+            }) + ' m² each'
+          : 'Enter dimensions';
+      get('[data-basis]').textContent = !valid
+        ? 'Use positive dimensions to two decimals and 1–1,000 whole openings.'
+        : out
+          ? 'Bespoke size. Send your measurements for a survey.'
+          : (result.rule.mode === 'unit' ? 'Priced per unit. ' : '') +
+            (result.rule.installation === 'unknown' &&
+            result.rule.tax === 'unknown'
+              ? 'Installation and tax to be confirmed.'
+              : result.basis);
+      const msg = [
+        'Hello MOSPRO, I would like a quote.',
+        'Product: ' + name,
+        'Application: ' + categories[app.value as Category].name,
+        'Options: ' + choices.join(', '),
+        valid
+          ? 'Size per opening: ' +
+            w.toFixed(2) +
+            ' m × ' +
+            h.toFixed(2) +
+            ' m (' +
+            result.area.toLocaleString('en-KE', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 4,
+            }) +
+            ' m²)'
+          : 'Size: please help me measure',
+        valid ? 'Quantity: ' + q : 'Quantity: please confirm',
+        'Estimate: ' +
+          (valid && result.amount !== null
+            ? result.status + ' ' + display
+            : 'please quote'),
+        result.basis,
+        'My area:',
+        'Page: ' + import.meta.env.PUBLIC_SITE_ORIGIN + '/products/' + slug + '/',
+      ].join('\n');
+      for (const a of document.querySelectorAll<HTMLAnchorElement>(
+        '[data-est-wa], [data-global-wa]',
+      ))
+        a.href = whatsappUrl(msg);
+      const visual = document.querySelector<HTMLElement>('[data-opening]');
+      if (visual) {
+        visual.style.setProperty(
+          '--opening-width',
+          Math.max(18, Math.min(92, (82 * w) / h || 60)) + '%',
+        );
+        visual.style.setProperty(
+          '--opening-height',
+          Math.max(35, Math.min(90, (75 * h) / w || 75)) + '%',
+        );
+      }
+      const dimLabel = document.querySelector('[data-opening-size]');
+      if (dimLabel)
+        dimLabel.textContent = valid
+          ? w.toFixed(2) + ' × ' + h.toFixed(2) + ' m'
+          : 'Your opening';
+      if (valid)
+        try {
+          sessionStorage.setItem(
+            storageKey,
+            JSON.stringify(
+              Object.fromEntries(fields.map((f) => [f.name, f.value])),
+            ),
+          );
+        } catch {}
+    };
+    el.addEventListener('input', (evt) => {
+      const t = evt.target as HTMLInputElement;
+      if (t.dataset.dim)
+        input(t.dataset.dim).value = Number(t.value).toFixed(2);
+      update();
+    });
+    el.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    update();
+    const strip = get('[data-est-strip]');
+    new IntersectionObserver((entries) => {
+      strip.hidden =
+        entries[0].isIntersecting || entries[0].boundingClientRect.bottom > 0;
+      document.body.classList.toggle('catalog-has-strip', !strip.hidden);
+    }).observe(el);
+  }
+</script>

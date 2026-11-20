@@ -1,0 +1,141 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import Base from '../../layouts/Base.astro';
+import ProductCard from './ProductCard.astro';
+import {
+  categories,
+  products,
+  imagePath,
+  type Category,
+} from '../../data/products';
+import '../../styles/catalog.css';
+interface Props {
+  category?: Category;
+}
+const { category } = Astro.props;
+const cat = category ? categories[category] : null;
+const visible = products.filter(
+  (p) => !category || p.categories.includes(category),
+);
+const hero = cat ? cat.photo : 'catalogue';
+const heading = cat ? cat.name + ' collection' : 'Screens for every opening';
+---
+
+<Base
+  title={cat ? heading : 'Mosquito nets, screens and shades'}
+  description={
+    cat?.blurb ||
+    'Explore fitted insect screens, privacy shades, partitions and balcony products for your space.'
+  }
+  image={imagePath(hero)}
+  whatsappMessage={
+    cat
+      ? 'Hello MOSPRO, I would like help with my ' +
+        cat.name.toLowerCase() +
+        ' opening.'
+      : undefined
+  }
+>
+  <main class="catalog-main">
+    <section class="catalog-hero">
+      <ResponsiveImage sizes="max(100vw, 610px)" src={imagePath(hero)} alt="" fetchpriority="high" />
+      <div class="catalog-shade"></div>
+      <div class="cat-wrap catalog-intro">
+        <nav class="cat-crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          {cat ? (
+            <>
+              <a href="/products/">Products</a>
+              <span>/</span>
+              <span>{cat.name}</span>
+            </>
+          ) : (
+            <span>Products</span>
+          )}
+        </nav>
+        <div>
+          <h1>
+            {cat ? (
+              <>
+                {cat.name} <em>collection.</em>
+              </>
+            ) : (
+              <>
+                Screens for <em>every opening.</em>
+              </>
+            )}
+          </h1>
+          <p>
+            {cat?.blurb ||
+              'Find a mosquito net, privacy shade or partition for the way you use your space.'}
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="cat-wrap catalogue-grid-section">
+      <nav class="category-rail" aria-label="Browse by opening">
+        <a href="/products/" aria-current={!cat ? 'page' : undefined}>
+          All openings
+        </a>
+        {Object.entries(categories).map(([k, c]) => (
+          <a
+            href={'/products/category/' + k + '/'}
+            aria-current={category === k ? 'page' : undefined}
+          >
+            {c.name}
+          </a>
+        ))}
+      </nav>
+      <div class="catalogue-heading">
+        <div>
+          <h2>{cat ? cat.name + ' products' : 'All products'}</h2>
+        </div>
+        <div class="purpose-filter">
+          <label for="purpose">Filter by purpose</label>
+          <select id="purpose">
+            <option value="">All purposes</option>
+            {[...new Set(visible.map((p) => p.purpose))].map((t) => (
+              <option>{t}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <p class="count-label" aria-live="polite" data-product-count>
+        {visible.length} product families
+      </p>
+      <div class="product-grid">
+        {visible.map((p) => (
+          <ProductCard product={p} category={category} />
+        ))}
+      </div>
+    </section>
+    <aside class="cat-wrap catalogue-help">
+      <div>
+        <span class="cat-label">Made to measure</span>
+        <h2>Start with your opening.</h2>
+        <p>
+          Send a photo and rough measurements. We’ll help you choose a screen
+          that fits.
+        </p>
+      </div>
+      <a href="/contact/" class="cat-btn">
+        Contact MOSPRO <span>↗</span>
+      </a>
+    </aside>
+  </main>
+</Base>
+<script>
+  const purpose = document.querySelector<HTMLSelectElement>('#purpose');
+  purpose?.addEventListener('change', () => {
+    let count = 0;
+    for (const el of document.querySelectorAll<HTMLElement>(
+      '[data-product-card]',
+    )) {
+      el.hidden = !!purpose.value && el.dataset.purpose !== purpose.value;
+      if (!el.hidden) count++;
+    }
+    document.querySelector('[data-product-count]')!.textContent =
+      count + ' product ' + (count === 1 ? 'family' : 'families');
+  });
+</script>

@@ -1,0 +1,258 @@
+---
+import Icon from './Icon.astro';
+
+const benefits = [
+  [
+    'screen',
+    'Fine mesh defence',
+    'A fine weave helps keep mosquitoes outside your open window.',
+  ],
+  [
+    'spray',
+    'Spray‑free evenings',
+    'Close the screen without spraying the room.',
+  ],
+  [
+    'leaf',
+    'Fume‑free rooms',
+    'Screen the room without burning a coil or heating a refill.',
+  ],
+  [
+    'airflow',
+    'A welcome breeze',
+    'Feel the breeze through the mesh while the screen stays closed.',
+  ],
+  [
+    'repeat',
+    'Night after night',
+    'Once fitted, the mesh is ready whenever you open the window.',
+  ],
+  [
+    'drop',
+    'Simple upkeep',
+    'A gentle clean lifts everyday dust from the mesh.',
+  ],
+  [
+    'ruler',
+    'Made to measure',
+    'MOSPRO fits the screen to the dimensions of your opening.',
+  ],
+  [
+    'garden-window',
+    'Garden in view',
+    'See the greenery and changing light through the mesh.',
+  ],
+];
+---
+
+<svg
+  class="medal-definitions"
+  width="0"
+  height="0"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient
+      id="benefit-brass"
+      x1="0"
+      y1="0"
+      x2="0.82"
+      y2="1"
+      gradientUnits="objectBoundingBox"
+    >
+      <stop offset="0" stop-color="#98713b" />
+      <stop offset=".2" stop-color="#fff0bd" />
+      <stop offset=".4" stop-color="#b89555" />
+      <stop offset=".6" stop-color="#f4da96" />
+      <stop offset=".84" stop-color="#a58147" />
+      <stop offset="1" stop-color="#e7cc8a" />
+    </linearGradient>
+    <radialGradient id="benefit-jade" cx="32%" cy="24%" r="90%">
+      <stop stop-color="#51785a" />
+      <stop offset=".55" stop-color="#2a5340" />
+      <stop offset="1" stop-color="#102f28" />
+    </radialGradient>
+    <radialGradient id="benefit-amber" cx="32%" cy="24%" r="90%">
+      <stop stop-color="#ffe5a2" />
+      <stop offset=".55" stop-color="#dbad63" />
+      <stop offset="1" stop-color="#ae773a" />
+    </radialGradient>
+    <g id="benefit-laurel" fill="currentColor">
+      <path
+        d="M56 79Q34 73 30 49"
+        fill="none"
+        stroke="currentColor"
+        stroke-width=".9"
+      />
+      <path d="M31.1 56.2Q23.5 52.5 26.5 45.2Q31.8 48.6 31.1 56.2ZM32.2 60.5Q30.1 55 34.9 50.8Q37.4 56.5 32.2 60.5ZM35.4 67Q27.7 65.8 26.5 59.1Q33.2 59.9 35.4 67ZM38.7 70.4Q34.4 65.3 37.9 59.2Q42.3 64.5 38.7 70.4ZM42.9 74.2Q35 75.5 31.2 69.7Q37.5 68.6 42.9 74.2ZM47.1 76.3Q40.4 72.4 41.7 65.8Q47.6 68.8 47.1 76.3ZM51.9 78.3Q44.8 81.8 38.6 77.3Q44.1 74.3 51.9 78.3Z" />
+    </g>
+    <g id="benefit-ribbons">
+      <path d="m40 74 18 8-15 30-5.7-11.2-13.7 3.1Z" fill="var(--ribbon)" />
+      <path d="m80 74-18 8 15 30 5.7-11.2 13.7 3.1Z" fill="var(--ribbon)" />
+      <path
+        d="m33.3 98.8 9.7-20.5m-2.4 26.5 10.5-23.1m35.6 17.1L77 78.3m2.4 26.5L68.9 81.7"
+        fill="none"
+        stroke="#efd38c"
+        stroke-width="1.25"
+      />
+    </g>
+  </defs>
+</svg>
+
+<ul
+  class="benefit-badges"
+  aria-label="Benefits of fitted screening"
+  role="list"
+>
+  {benefits.map(([icon, title, detail], i) => (
+    <li>
+      <svg
+        class="benefit-medallion"
+        viewBox="0 0 120 115"
+        width="120"
+        height="115"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <use href="#benefit-ribbons" />
+        <circle
+          cx="60"
+          cy="50"
+          r="45"
+          fill="url(#benefit-brass)"
+          stroke="#8f7545"
+          stroke-width=".85"
+        />
+        <circle
+          cx="60"
+          cy="50"
+          r="42.7"
+          fill="none"
+          stroke="#765a30"
+          stroke-width="1.7"
+          stroke-dasharray=".75 2.85"
+        />
+        <circle
+          cx="60"
+          cy="50"
+          r="40.5"
+          fill={i % 2 ? 'url(#benefit-amber)' : 'url(#benefit-jade)'}
+          stroke="#544a2f"
+          stroke-width=".85"
+        />
+        <circle
+          cx="60"
+          cy="50"
+          r="37.1"
+          fill="none"
+          stroke="currentColor"
+          stroke-opacity=".64"
+          stroke-width=".75"
+        />
+        <path
+          d="M43 20.4q5.6-3.2 11.2-3.8m11.6 0q5.6.6 11.2 3.8M57.4 17.4l2.6-3.9 2.6 3.9-2.6 3.9Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1"
+        />
+        <use href="#benefit-laurel" />
+        <use href="#benefit-laurel" transform="translate(120 0) scale(-1 1)" />
+        <path d="m57.6 79.3 2.4-2 2.4 2-2.4 2Z" fill="currentColor" />
+        <g transform="translate(43 30)">
+          <Icon name={icon} size={34} />
+        </g>
+      </svg>
+      <h3>{title}</h3>
+      <p>{detail}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .medal-definitions {
+    position: absolute;
+    pointer-events: none;
+  }
+  .benefit-badges {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    gap: 1px;
+    border: 1px solid #b6b9a1;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #c4c7b1;
+    list-style: none;
+  }
+  .benefit-badges li {
+    --ribbon: #315d4b;
+    --medal-ink: #f7df9e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(16px, 2vw, 30px) clamp(9px, 1.6vw, 25px)
+      clamp(18px, 2.35vw, 38px);
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 1%, #f7f6e8, transparent 76%), #e7ecdf;
+  }
+  .benefit-badges li:nth-child(even) {
+    --ribbon: #965b35;
+    --medal-ink: #593a20;
+    background:
+      radial-gradient(ellipse at 50% 1%, #fff8e5, transparent 76%), #f1edde;
+  }
+  .benefit-medallion {
+    display: block;
+    width: clamp(95px, 8.4vw, 131px);
+    max-width: 92%;
+    height: auto;
+    color: var(--medal-ink);
+    filter: drop-shadow(0 3px 2px #3a321b40);
+  }
+  .benefit-badges h3 {
+    margin: 7px 0 4px;
+    font: 400 clamp(23px, 2.15vw, 35px)/1.08 var(--display);
+    letter-spacing: -0.025em;
+    color: #183a2b;
+    text-wrap: balance;
+  }
+  .benefit-badges p {
+    max-width: 24ch;
+    margin: 3px 0 0;
+    color: #47564a;
+    font-size: clamp(0.875rem, 1.1vw, 1rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  @supports (grid-template-rows: subgrid) {
+    .benefit-badges li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      align-items: start;
+      justify-items: center;
+    }
+  }
+  @media (max-width: 639px) {
+    .benefit-badges {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .benefit-badges li {
+      padding: 18px 12px 20px;
+    }
+  }
+  @media (hover: hover) {
+    .benefit-medallion {
+      transition: transform 0.25s ease-out;
+    }
+    .benefit-badges li:hover .benefit-medallion {
+      transform: translateY(-3px) rotate(-3deg);
+    }
+    .benefit-badges li:nth-child(even):hover .benefit-medallion {
+      transform: translateY(-3px) rotate(3deg);
+    }
+  }
+</style>

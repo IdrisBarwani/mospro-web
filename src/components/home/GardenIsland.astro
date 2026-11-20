@@ -1,0 +1,51 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import Icon from './Icon.astro';
+---
+
+<div class="island-picture" data-garden-island>
+  <div
+    class="island-orbit"
+    data-orbit-surface
+    role="group"
+    tabindex="0"
+    aria-label="Rotate the floating garden island"
+    aria-describedby="island-instructions"
+    aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
+  >
+    <ResponsiveImage sizes="(max-width: 600px) calc(100vw - 42px), min(50vw, 800px)"
+      class="garden-island-poster"
+      src="/media/island/front.webp"
+      width="768"
+      height="768"
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      alt="A miniature cottage, garden and stream on a floating rocky island"
+    />
+    <canvas class="island-render" aria-hidden="true"></canvas>
+    <div class="island-turntable" aria-hidden="true"></div>
+  </div>
+  <span class="orbit-hint" aria-hidden="true">
+    <Icon name="drag" size={15} /> Drag to rotate
+  </span>
+  <span id="island-instructions" class="island-sr">
+    Drag to rotate or tap either side to turn. Use arrow keys to look around and
+    Home to reset.
+  </span>
+  <button
+    type="button"
+    class="hab-reset"
+    aria-label="Reset habitat view"
+    title="Reset habitat view"
+    hidden
+  >
+    <Icon name="repeat" size={16} />
+  </button>
+</div>
+<script>
+  import { observeGardenIsland } from './garden-island-orbit';
+  document
+    .querySelectorAll<HTMLElement>('[data-garden-island]')
+    .forEach(observeGardenIsland);
+</script>

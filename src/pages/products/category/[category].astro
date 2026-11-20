@@ -1,0 +1,12 @@
+---
+import Catalogue from '../../../components/catalog/Catalogue.astro';
+import { categories, type Category } from '../../../data/products';
+export function getStaticPaths() {
+  return Object.keys(categories).map((category) => ({
+    params: { category },
+    props: { category: category as Category },
+  }));
+}
+---
+
+<Catalogue category={Astro.props.category} />

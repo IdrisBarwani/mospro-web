@@ -1,0 +1,242 @@
+---
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { imageAttributes } from '../../lib/responsive-images';
+import Base from '../../layouts/Base.astro';
+import Estimator from '../../components/catalog/Estimator.astro';
+import ProductCard from '../../components/catalog/ProductCard.astro';
+import {
+  products,
+  categories,
+  imagePath,
+  type Product,
+} from '../../data/products';
+import '../../styles/catalog.css';
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+const p: Product = Astro.props.product;
+const related = products
+  .filter(
+    (other) =>
+      other !== p &&
+      other.slug !== p.slug &&
+      other.categories.some((c) => p.categories.includes(c)),
+  )
+  .slice(0, 3);
+const gallerySizes = '(max-width: 740px) calc(100vw - 36px), (max-width: 980px) 47vw, min(54vw, 800px)';
+const galleryRatio = 1.32;
+const shots = [
+  p.photo,
+  p.photo + '-alt',
+  ...(p.mechanism === 'magnetic' ? ['magnetic-lounge', 'magnetic-frame'] : []),
+].map((key) => {
+  const src = imagePath(key);
+  return { src, ...imageAttributes(src, gallerySizes, galleryRatio) };
+});
+---
+
+<Base
+  title={p.name}
+  description={p.intro}
+  image={imagePath(p.photo)}
+  whatsappMessage={'Hello MOSPRO, I would like to discuss ' + p.name + '.'}
+>
+  <main class="catalog-main detail-page">
+    <div class="cat-wrap">
+      <nav class="cat-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/products/">Products</a>
+        <span>/</span>
+        <span>{p.name}</span>
+      </nav>
+      <div class="detail-title">
+        <div>
+          <span class="cat-label">{p.purpose}</span>
+          <h1>
+            {p.name}
+            <span>.</span>
+          </h1>
+        </div>
+        <p>{p.intro}</p>
+      </div>
+      <div class="detail-columns">
+        <div class="detail-story">
+          <figure class="gallery">
+            <a
+              class="gallery-main"
+              href={imagePath(p.photo)}
+              data-photo-open
+              aria-label={'Enlarge ' + p.photoLabel}
+            >
+              <ResponsiveImage sizes={gallerySizes} frameRatio={galleryRatio}
+                src={imagePath(p.photo)}
+                data-main-photo
+                alt={p.photoLabel}
+                fetchpriority="high"
+              />
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <figcaption>
+              <span>{p.photoLabel}</span>
+              <div class="thumbs" aria-label="Gallery views">
+                {shots.map((shot, i) => (
+                  <button
+                    type="button"
+                    data-thumb={shot.src}
+                    data-thumb-srcset={shot.srcset}
+                    data-thumb-sizes={shot.sizes}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                    aria-label={'Show photo ' + (i + 1)}
+                  >
+                    <ResponsiveImage sizes="45px" frameRatio={45 / 39} src={shot.src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </figcaption>
+          </figure>
+          <a class="phone-est-link" href="#estimate">
+            Choose size and options ↓
+          </a>
+          <section class="operation-section">
+            <span class="cat-label">How it works</span>
+            <h2>{p.action}.</h2>
+            <p>{p.operation}</p>
+            <div class={'operation-demo op-' + p.mechanism} data-operation>
+              <div class="opening-stage" data-opening>
+                <div class="opening-frame">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                  <b></b>
+                </div>
+              </div>
+              <div class="operation-control">
+                <div>
+                  <small>Opening illustration</small>
+                  <span data-opening-size>1.20 × 1.50 m</span>
+                </div>
+                <button
+                  data-operate
+                  data-action={p.action}
+                  data-open={p.open}
+                  data-closed={p.closed}
+                  type="button"
+                  aria-pressed="false"
+                >
+                  {p.action} ↗
+                </button>
+              </div>
+              <span class="visually-hidden" aria-live="polite" data-op-state>
+                {p.closed}
+              </span>
+            </div>
+          </section>
+        </div>
+        <Estimator product={p} />
+      </div>
+      <div class="info-split">
+        <div>
+          <span class="cat-label">Product details</span>
+          <h2>Fit &amp; care.</h2>
+        </div>
+        <div class="detail-accordions">
+          <details open>
+            <summary>Planning your installation</summary>
+            <p>{p.fit}</p>
+          </details>
+          <details>
+            <summary>Everyday care</summary>
+            <p>{p.care}</p>
+          </details>
+          <details>
+            <summary>Applications and options</summary>
+            <dl>
+              <dt>Suitable openings</dt>
+              <dd>{p.categories.map((c) => categories[c].name).join(', ')}</dd>
+              {p.options.map((o) => (
+                <>
+                  <dt>{o.label}</dt>
+                  <dd>{o.choices.join(' or ')}</dd>
+                </>
+              ))}
+            </dl>
+          </details>
+          <details>
+            <summary>{p.question}</summary>
+            <p>{p.answer}</p>
+          </details>
+          <details>
+            <summary>What happens after I request a quote?</summary>
+            <p>
+              MOSPRO reviews the dimensions, options and location in your
+              message. A site check confirms the fit, installation details and
+              final price before you decide.
+            </p>
+          </details>
+        </div>
+      </div>
+      <section class="related-section">
+        <div class="catalogue-heading">
+          <h2>For similar spaces.</h2>
+          <a href="/products/">All products ↗</a>
+        </div>
+        <div class="product-grid">
+          {related.map((r) => (
+            <ProductCard product={r} />
+          ))}
+        </div>
+      </section>
+    </div>
+    <dialog class="catalog-lightbox" aria-label="Enlarged product photograph">
+      <button type="button" aria-label="Close photo">
+        Close ×
+      </button>
+      <img alt={p.photoLabel} />
+    </dialog>
+  </main>
+</Base>
+<script>
+  const trigger =
+      document.querySelector<HTMLAnchorElement>('[data-photo-open]'),
+    hero = document.querySelector<HTMLImageElement>('[data-main-photo]'),
+    lightbox = document.querySelector<HTMLDialogElement>('.catalog-lightbox');
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '[data-thumb]',
+  ))
+    button.addEventListener('click', () => {
+      if (!trigger || !hero) return;
+      const { thumb, thumbSizes, thumbSrcset } = button.dataset;
+      if (!thumb) return;
+      hero.sizes = thumbSizes || '';
+      hero.srcset = thumbSrcset || '';
+      hero.src = thumb;
+      trigger.href = thumb;
+      for (const b of document.querySelectorAll('[data-thumb]'))
+        b.setAttribute('aria-pressed', String(b === button));
+    });
+  trigger?.addEventListener('click', (e) => {
+    if (!lightbox || !hero) return;
+    e.preventDefault();
+    lightbox.querySelector('img')!.src = trigger.href;
+    lightbox.showModal();
+  });
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox || (e.target as HTMLElement).closest('button'))
+      lightbox.close();
+  });
+  const operate = document.querySelector<HTMLButtonElement>('[data-operate]');
+  operate?.addEventListener('click', () => {
+    const demo = operate.closest<HTMLElement>('[data-operation]')!;
+    const open = demo.classList.toggle('is-open');
+    operate.setAttribute('aria-pressed', String(open));
+    operate.textContent = open ? 'Reset view ↺' : operate.dataset.action + ' ↗';
+    demo.querySelector('[data-op-state]')!.textContent = (
+      open ? operate.dataset.open : operate.dataset.closed
+    )!;
+  });
+</script>

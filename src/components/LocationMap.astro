@@ -1,0 +1,75 @@
+---
+import site from '../data/site.json';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const destination = site.mapLandmark + ', Magadi Road, ' + site.locality + ', Kenya';
+const route = new URL('https://www.google.com/maps/dir/');
+route.searchParams.set('api', '1');
+route.searchParams.set('destination', destination);
+const liveMap = new URL('https://maps.google.com/maps');
+liveMap.searchParams.set('q', destination);
+liveMap.searchParams.set('z', '16');
+liveMap.searchParams.set('output', 'embed');
+---
+<div class:list={['location-map', {compact}]} data-location-map>
+  <div class="map-sheet">
+    <img src="/media/ongata-rongai-map.svg" width="720" height="310" loading="lazy" alt="" />
+    <div class="map-pin" aria-hidden="true">
+      <svg viewBox="0 0 32 39" width="27" height="33"><path fill="#194a39" stroke="#fff9e9" stroke-width="2" d="M16 37C12 31 2 21 2 15a14 14 0 1 1 28 0c0 6-10 16-14 22Z"/><circle cx="16" cy="14" r="5" fill="#edf3d1"/></svg>
+      <b>{site.mapLandmark}</b>
+    </div>
+    <a class="map-attribution" href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap</a>
+    <button hidden class="map-explore" type="button" data-live-map={liveMap.href} aria-label="Explore this landmark on the interactive Google map">
+      Explore map
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+    </button>
+  </div>
+  <div class="map-copy">
+    <div class="map-address">
+      <b>{site.locality}, Kenya</b>
+      <small>{site.street}</small>
+    </div>
+    <a class="map-route" href={route.href} target="_blank" rel="noopener" aria-label={'Get directions to the nearby landmark, ' + site.mapLandmark + ', in Google Maps'}>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 10-10 10L2 12Z"/><path d="M8.5 15v-4h7m-2.7-2.7 2.7 2.7-2.7 2.7"/></svg>
+      Get directions
+    </a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-live-map]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.title = 'Google Maps · Laiser Hill Academy on Magadi Road, Ongata Rongai';
+      frame.src = button.dataset.liveMap!;
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.allowFullscreen = true;
+      button.closest('.map-sheet')!.replaceChildren(frame);
+      frame.focus();
+    }, {once:true});
+  });
+</script>
+
+<style>
+  .location-map {width:100%;overflow:hidden;border-radius:14px;border:1px solid #c1ceb8;background:#eff3e9;color:#153a2a;}
+  .map-sheet {position:relative;height:clamp(190px,22vw,290px);isolation:isolate;background:#dfe7d7;overflow:hidden;}
+  .map-sheet>img {width:100%;height:100%;object-fit:cover;display:block;}
+  .map-sheet :global(iframe) {width:100%;height:100%;border:0;display:block;}
+  .map-pin {position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column-reverse;align-items:center;gap:3px;pointer-events:none;}
+  .map-pin b {white-space:nowrap;border:1px solid #adbbaa;border-radius:100px;padding:4px 9px;background:#fffcf2f2;color:#264331;font:600 11px/1.15 var(--sans);box-shadow:0 2px 9px #1e382421;}
+  .map-sheet .map-attribution {position:absolute;bottom:0;left:0;background:#f8faefe8;color:#324a39;padding:2px 4px;font:500 10px/1.1 var(--sans);text-decoration:none;}
+  .map-explore {position:absolute;right:9px;bottom:9px;display:flex;align-items:center;gap:7px;border:1px solid #c2d1c0;border-radius:30px;background:#fafbf4;color:#223c2a;padding:8px 12px;min-height:34px;font:600 12px/1.1 var(--sans);cursor:pointer;box-shadow:0 1px 8px #263b2624;}
+  .map-explore[hidden] {display:none;}
+  .map-copy {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px;}
+  .map-address {display:grid;gap:4px;}
+  .map-address b {font:600 15px/1.3 var(--sans);}
+  .map-address small {font:400 13px/1.4 var(--sans);}
+  .location-map .map-route {display:inline-flex;gap:7px;align-items:center;justify-content:center;text-decoration:none;background:#184532;color:#fffdf0;border-radius:99px;min-height:42px;padding:9px 15px;font:600 13px/1.3 var(--sans);}
+  .map-route:hover,.map-explore:hover {filter:brightness(1.12);}
+  .map-route:focus-visible,.map-explore:focus-visible {outline:3px solid #a85e17;outline-offset:-4px;}
+  .compact {background:#19372a;color:#f2f6e7;border-color:#3b5948;max-width:430px;}
+  .compact .map-sheet {height:145px;}
+  .compact .map-copy {padding:13px 14px;gap:10px;}
+  .compact .map-route {background:#d5e9bc;color:#1b3a2b;min-height:38px;}
+</style>

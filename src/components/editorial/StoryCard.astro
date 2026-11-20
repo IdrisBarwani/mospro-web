@@ -1,0 +1,40 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import { media } from '../../data/editorial/library';
+interface Props {
+  article: {
+    slug: string;
+    image: string;
+    title: string;
+    category: string;
+    intro: string;
+  };
+  featured?: boolean;
+}
+const { article: a, featured = false } = Astro.props;
+---
+
+<a
+  class:list={['ed-card', { 'ed-featured': featured }]}
+  href={'/blog/' + a.slug + '/'}
+  data-topic={a.category}
+  data-search={(a.title + ' ' + a.intro + ' ' + a.category).toLowerCase()}
+>
+  <div class="ed-card-photo">
+    <ResponsiveImage sizes={featured ? '(max-width: 610px) 92vw, (max-width: 850px) 57vw, min(44vw, 640px)' : '(max-width: 850px) 45vw, min(30vw, 435px)'} frameRatio={featured ? 1.25 : 1.24}
+      src={media(a.image)}
+      alt=""
+      loading={featured ? 'eager' : 'lazy'}
+      width="720"
+      height="480"
+    />
+    <span class="ed-card-arrow" aria-hidden="true">
+      ↗
+    </span>
+  </div>
+  <div class="ed-card-copy">
+    <span class="ed-kicker">{a.category}</span>
+    <h2>{a.title}</h2>
+    {featured && <p>{a.intro}</p>}
+  </div>
+</a>

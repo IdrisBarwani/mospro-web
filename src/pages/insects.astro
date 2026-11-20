@@ -1,0 +1,150 @@
+---
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import Base from '../layouts/Base.astro';
+import Island from '../components/editorial/Island.astro';
+import { profiles } from '../data/editorial/profiles';
+import { media, productName, productLink } from '../data/editorial/library';
+import credits from '../data/editorial/credits.json';
+import '../styles/editorial.css';
+const credit = credits as Record<string, string>;
+---
+
+<Base
+  title="Insect field guide | MOSPRO"
+  description="Explore fourteen insect profiles, their habitats and the openings to consider screening."
+  image={media('anopheles')}
+>
+  <main class="ed-shell ed-wrap ed-atlas">
+    <div class="ed-intro">
+      <div>
+        <span class="ed-kicker">MOSPRO / Field guide</span>
+        <h1>
+          The insect <em>atlas.</em>
+        </h1>
+      </div>
+      <p>
+        Look closely at the small visitors around your home. Explore their
+        habitats, habits and routes indoors.
+      </p>
+    </div>
+    <Island />
+    <section class="ed-listing" id="profiles">
+      <div class="ed-section-title">
+        <h2>Field profiles</h2>
+        <span class="ed-count" id="atlas-count" role="status">
+          14 profiles
+        </span>
+      </div>
+      <div class="ed-filters" aria-label="Filter insect profiles">
+        {['All', ...new Set(profiles.map((s) => s.group))].map((g, i) => (
+          <button data-family={g} aria-pressed={i === 0}>
+            {g}
+          </button>
+        ))}
+      </div>
+      <div class="atlas-grid">
+        {profiles.map((p) => (
+          <details
+            id={p.id}
+            data-family-name={p.group}
+            data-habitat={p.habitat}
+            class="atlas-profile"
+          >
+            <summary>
+              <ResponsiveImage sizes="(max-width: 850px) 45vw, min(30vw, 435px)" frameRatio={1.7}
+                src={media(p.id)}
+                loading="lazy"
+                alt={p.name}
+                width="480"
+                height="320"
+              />
+              <span class="atlas-summary">
+                <span class="ed-kicker">{p.group}</span>
+                <strong>{p.name}</strong>
+                <i>{p.latin}</i>
+              </span>
+              <span class="atlas-toggle" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="atlas-copy">
+              <h3>What to look for</h3>
+              <p>{p.mark}</p>
+              <h3>In its habitat</h3>
+              <p>{p.habit}</p>
+              <h3>Openings to consider</h3>
+              <p>{p.opening}.</p>
+              <a href={productLink(p.product)}>{productName[p.product]} ↗</a>
+              <a href={'/blog/' + p.article + '/'}>Read the field notes ↗</a>
+              <div class="atlas-meta">
+                <a href={'#' + p.id}>Profile link</a>
+                <a href={credit[p.id]} target="_blank" rel="noopener">
+                  Specimen photo ↗
+                </a>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p id="atlas-none" hidden>
+        There are no profiles in this combination. Choose “All” above or select
+        a different habitat.
+      </p>
+    </section>
+    <div class="ed-cta">
+      <div>
+        <span class="ed-kicker">For facilities</span>
+        <h2>Screen your space.</h2>
+      </div>
+      <a class="ed-button light" href="/business/">
+        Explore business solutions ↗
+      </a>
+    </div>
+  </main>
+  <script>
+    const cards =
+      document.querySelectorAll<HTMLDetailsElement>('.atlas-profile');
+    const filters =
+      document.querySelectorAll<HTMLButtonElement>('[data-family]');
+    let family = 'All',
+      habitat = 'all';
+    function filter() {
+      let n = 0;
+      cards.forEach((el) => {
+        el.hidden = !(
+          (family === 'All' || el.dataset.familyName === family) &&
+          (habitat === 'all' || el.dataset.habitat === habitat)
+        );
+        if (!el.hidden) n++;
+      });
+      document.querySelector('#atlas-count')!.textContent =
+        n + (n === 1 ? ' profile' : ' profiles');
+      (document.querySelector('#atlas-none') as HTMLElement).hidden = n > 0;
+    }
+    filters.forEach((b) =>
+      b.addEventListener('click', () => {
+        family = b.dataset.family!;
+        filters.forEach((v) => v.setAttribute('aria-pressed', String(v === b)));
+        filter();
+      }),
+    );
+    window.addEventListener('mospro-habitat', (e) => {
+      habitat = (e as CustomEvent).detail;
+      family = 'All';
+      filters.forEach((v) =>
+        v.setAttribute('aria-pressed', String(v.dataset.family === 'All')),
+      );
+      filter();
+    });
+    function deep() {
+      const card = [...cards].find((p) => p.id === location.hash.slice(1));
+      if (card) {
+        document.querySelector<HTMLButtonElement>('[data-hab="all"]')?.click();
+        card.open = true;
+        card.scrollIntoView({ block: 'start' });
+      }
+    }
+    window.addEventListener('hashchange', deep);
+    deep();
+  </script>
+</Base>

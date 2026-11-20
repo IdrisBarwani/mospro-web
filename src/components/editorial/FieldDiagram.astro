@@ -1,0 +1,75 @@
+---
+interface Props {
+  type: 'measure' | 'cycle' | 'choices' | 'survey';
+  labels?: string[];
+}
+const { type, labels = [] } = Astro.props;
+const paths =
+  type === 'cycle'
+    ? [
+        ['Egg', 'On or beside water'],
+        ['Larva', 'Feeds and grows in water'],
+        ['Pupa', 'Develops in water'],
+        ['Adult', 'Emerges and flies'],
+      ]
+    : type === 'choices'
+      ? [
+          ['Magnetic', 'Lifts away from a window'],
+          ['Retractable', 'Draws back to clear access'],
+          ['Zip-guided', 'Tracks fabric down each side'],
+        ]
+      : [];
+---
+
+<figure class="ed-diagram">
+  {type === 'measure' ? (
+    <>
+      <span class="ed-kicker">Measuring guide</span>
+      <div class="ed-measure">
+        <span class="ed-measure-w">← Width →</span>
+        <b aria-hidden="true"></b>
+        <span class="ed-measure-h">↕ Height</span>
+      </div>
+      <figcaption>
+        Measure between the same two frame edges at three points in each
+        direction.
+      </figcaption>
+    </>
+  ) : type === 'survey' ? (
+    <>
+      <span class="ed-kicker">Opening survey map</span>
+      <div class="ed-floorplan" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+        {labels.map((_, i) => (
+          <b>{i + 1}</b>
+        ))}
+      </div>
+      <figcaption>
+        {labels.map((l, i) => (
+          <span>
+            {i + 1}. {l}
+          </span>
+        ))}
+      </figcaption>
+    </>
+  ) : (
+    <>
+      <span class="ed-kicker">
+        {type === 'cycle'
+          ? 'Mosquito life cycle'
+          : 'Three ways to clear an opening'}
+      </span>
+      <div class="ed-steps">
+        {paths.map(([n, l], i) => (
+          <div>
+            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+            <strong>{n}</strong>
+            <span>{l}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+</figure>

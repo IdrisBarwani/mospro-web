@@ -1,0 +1,111 @@
+{
+  "retract": {
+    "page": "https://smartexscreen.com/screen-door/",
+    "image": "https://smartexscreen.com/wp-content/uploads/2026/04/Patio-Screen-Door.webp",
+    "size": [428, 309]
+  },
+  "retract-alt": {
+    "page": "https://smartexscreen.com/screen-door/",
+    "image": "https://smartexscreen.com/wp-content/uploads/2026/04/banner.webp",
+    "size": [1600, 500]
+  },
+  "catalogue": {
+    "page": "https://smartexscreen.com/screen-door/",
+    "image": "https://smartexscreen.com/wp-content/uploads/2026/04/banner.webp",
+    "size": [1600, 500]
+  },
+  "canvas": {
+    "page": "https://www.mhz.de/en/indoor/honeycomb-blinds/",
+    "image": "https://www.mhz.de/fileadmin/_processed_/2/b/csm_mhz-seitenmarkise-soleo-ii-neu_23e16ee20d.webp",
+    "size": [928, 524]
+  },
+  "canvas-alt": {
+    "page": "https://www.mhz.de/en/indoor/honeycomb-blinds/",
+    "image": "https://www.mhz.de/fileadmin/_processed_/d/b/csm_mhz-markisen-stoffe_dd37306627.webp",
+    "size": [928, 522]
+  },
+  "folding": {
+    "page": "https://fiberscreen.in/crystal-folding-door/",
+    "image": "https://fiberscreen.in/wp-content/uploads/2026/08/Crystal-Folding-Door.png",
+    "size": [874, 620]
+  },
+  "folding-alt": {
+    "page": "https://fiberscreen.in/crystal-folding-door/",
+    "image": "https://fiberscreen.in/wp-content/uploads/2026/08/foldable-panel-system.png",
+    "size": [874, 620]
+  },
+  "zip": {
+    "page": "https://smartexscreen.com/zip-blind/",
+    "image": "https://smartexscreen.com/wp-content/uploads/2026/04/Zip-Blind-2.webp",
+    "size": [428, 309]
+  },
+  "zip-alt": {
+    "page": "https://smartexscreen.com/zip-blind/",
+    "image": "https://smartexscreen.com/wp-content/uploads/2026/04/Zip-Blind-4.webp",
+    "size": [428, 309]
+  },
+  "shade": {
+    "page": "https://www.mhz.de/en/indoor/honeycomb-blinds/",
+    "image": "https://www.mhz.de/fileadmin/_processed_/d/3/csm_mhz-duette-wabenplissee-8145-scandy-6883_05819bae8c.webp",
+    "size": [1600, 900]
+  },
+  "shade-alt": {
+    "page": "https://www.mhz.de/en/indoor/honeycomb-blinds/",
+    "image": "https://www.mhz.de/fileadmin/_processed_/c/d/csm_mhz-wabenplissee-closeup-stoffe_1079926d6f.webp",
+    "size": [680, 383]
+  },
+  "partition": {
+    "page": "https://theapsenterprises.com/honeycomb_partition",
+    "image": "https://theapsenterprises.com/assets/images/honeycomb_partition/single_shutter_honeycomb_partition_system.webp",
+    "description": "Single Shutter Honeycomb Partition Door"
+  },
+  "partition-alt": {
+    "page": "https://theapsenterprises.com/honeycomb_partition",
+    "image": "https://theapsenterprises.com/assets/images/honeycomb_partition/double_shutter_honeycomb_partition_system.webp",
+    "description": "Double Shutter Honeycomb Partition Doors"
+  },
+  "terrace": {
+    "page": "https://www.mhz.de/en/indoor/honeycomb-blinds/",
+    "image": "https://www.mhz.de/fileadmin/_processed_/6/e/csm_mhz-senkrechtmarkise-zip-1_ab15ca011a.webp",
+    "size": [928, 617]
+  },
+  "wood": {
+    "page": "https://www.mhz.de/en/indoor/honeycomb-blinds/",
+    "image": "https://www.mhz.de/fileadmin/_processed_/b/e/csm_mhz-duette-wabenplissee-russell-6844_4c7c51c055.webp",
+    "size": [680, 383]
+  },
+  "grille": {
+    "page": "https://fiberscreen.in/invisible-grill/",
+    "image": "https://fiberscreen.in/wp-content/uploads/2025/08/invisble-grill-1024x576.png",
+    "size": [1024, 576]
+  },
+  "grille-alt": {
+    "page": "https://fiberscreen.in/invisible-grill/",
+    "image": "https://fiberscreen.in/wp-content/uploads/2025/12/invisble-grill-website-5-1024x576.jpg",
+    "size": [1024, 576]
+  },
+  "magnetic": {
+    "page": "MOSPRO PROFILE copy.pdf, page 3"
+  },
+  "magnetic-alt": {
+    "page": "MOSPRO PROFILE copy.pdf, page 3"
+  },
+  "magnetic-lounge": {
+    "page": "MOSPRO PROFILE copy.pdf, page 3"
+  },
+  "magnetic-frame": {
+    "page": "MOSPRO PROFILE copy.pdf, page 3"
+  },
+  "flux-hero": {
+    "page": "https://fluxphenom.com/",
+    "image": "https://fluxphenom.com/cdn/shop/files/Flux-Phenom-Hero-v2.jpg?v=1776277467&width=1440"
+  },
+  "curtain": {
+    "page": "https://fluxphenom.com/",
+    "image": "https://fluxphenom.com/cdn/shop/files/Flux-Phenom-Hero-v2.jpg?v=1776277467&width=1440"
+  },
+  "curtain-alt": {
+    "page": "https://fluxphenom.com/",
+    "image": "https://fluxphenom.com/cdn/shop/files/MagneticScreenDoor-Black_SD-1_032026_Shopify_1_a90ced1e-916f-487c-937a-d04bf8f23f4a.png?v=1776354071&width=1440"
+  }
+}

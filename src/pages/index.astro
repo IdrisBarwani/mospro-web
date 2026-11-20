@@ -1,0 +1,898 @@
+---
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import JungleRoomLayers from '../components/home/JungleRoomLayers.astro';
+import { imageSourceSet } from '../lib/responsive-images';
+import articles from '../data/editorial/articles.json';
+import GardenIsland from '../components/home/GardenIsland.astro';
+import ScreeningBenefits from '../components/home/ScreeningBenefits.astro';
+import '../styles/depth.css';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/home/Icon.astro';
+import {
+  categories,
+  products,
+  productUrl,
+  type Category,
+} from '../data/products';
+import prices from '../data/prices.json';
+import savings from '../data/savings.json';
+import { whatsappUrl } from '../lib/wa';
+import '../styles/home.css';
+const media = '/media/home/';
+const bedroomSizes = '(max-width: 600px) calc(123vw - 52px), min(88vw, 1540px)';
+const guardianSizes = 'max(100vw, 187vh)';
+const quote = whatsappUrl(
+  'Hello MOSPRO, I would like an estimate for insect screens at my home or business. My area: ',
+);
+const chapters = [
+  ['encounter', 'The mosquito'],
+  ['jungle', 'The jungle room'],
+  ['two-nights', 'Two nights'],
+  ['threshold', 'The threshold'],
+  ['net-lab', 'The net lab'],
+  ['benefits', 'Why screen?'],
+  ['life-after', 'Life after MOSPRO'],
+  ['openings', 'Find your opening'],
+  ['savings', 'Compare spending'],
+  ['gallery', 'Our installations'],
+  ['small-world', 'The insect guide'],
+  ['home-at-rest', 'A quieter evening'],
+];
+const beats = [
+  [
+    'Mosquito screens & installation',
+    'Let life in.',
+    'Keep insects out.',
+    'Made-to-fit insect screens for your windows, doors and outdoor spaces. Designed around the way you live.',
+  ],
+  [
+    'The mosquito',
+    'She follows',
+    'your breath.',
+    'Body heat, scent and the carbon dioxide in your breath all help a female mosquito find her way.',
+  ],
+  [
+    'Around the home',
+    'A little water.',
+    'A new generation.',
+    'Water left in a saucer or bucket can become a breeding place. Empty and clean containers regularly.',
+  ],
+  [
+    'A closer look',
+    'An evening',
+    'visitor.',
+    'Female mosquitoes of many species seek a blood meal to produce eggs. See one up close in our short film.',
+  ],
+  [
+    'In flight',
+    'Follow the',
+    'flight path.',
+    'Move the droplet and watch the mosquito bank towards it. A fitted screen puts a barrier across the opening.',
+  ],
+];
+const moods = [
+  [
+    'morning',
+    'Morning',
+    'Let the morning in.',
+    'Fresh air through a screened window.',
+    'morning.webp',
+  ],
+  [
+    'afternoon',
+    'Afternoon',
+    'Keep the view.',
+    'A balcony open to the landscape.',
+    'afternoon.webp',
+  ],
+  [
+    'golden',
+    'Golden hour',
+    'Stay a little longer.',
+    'Soft light across your favourite seat.',
+    'golden.webp',
+  ],
+  [
+    'evening',
+    'Evening',
+    'The evening is yours.',
+    'A quiet room beside a glowing garden.',
+    'evening.webp',
+  ],
+];
+const shots = [
+  ['project-1.webp', 'A wide window in the trees', 'MOSPRO installation'],
+  ['project-2.webp', 'A lift-away magnetic edge', 'MOSPRO installation'],
+  ['project-3.webp', 'A screen within the frame', 'MOSPRO installation'],
+  ['project-4.webp', 'An open view of the garden', 'MOSPRO installation'],
+  ['guardian.webp', 'A screened veranda at dusk', 'Illustrative installation'],
+  [
+    'bedroom-after.webp',
+    'A bedroom window in the morning',
+    'Illustrative installation',
+  ],
+];
+const reviews = [
+  [
+    'We can enjoy the evening breeze without leaving the bedroom window completely open to insects.',
+    'Amina',
+    'Homeowner persona',
+  ],
+  [
+    'The retractable screen suits the balcony doorway and folds away neatly when we want the opening clear.',
+    'Daniel',
+    'Apartment-owner persona',
+  ],
+  [
+    'We wanted a screening option that would sit comfortably with the guest-room interiors.',
+    'Grace',
+    'Hospitality-manager persona',
+  ],
+];
+const stories = ['how-long-does-a-moth-live', 'how-long-do-mosquitoes-live', 'where-do-earwigs-come-from']
+  .map((slug) => articles.find((article) => article.slug === slug)!);
+---
+
+<Base
+  title="MOSPRO | Made-to-fit mosquito nets and insect screens in Kenya"
+  description="Discover fitted mosquito screens for windows, doors, balconies and pergolas from MOSPRO in Ongata Rongai, Kenya. Explore your options and request a WhatsApp estimate."
+>
+  <main class="mos-story">
+    <section id="encounter" class="flight-track" aria-labelledby="hero-heading">
+      <div class="flight-sticky">
+        <picture>
+          <source
+            media="(max-width:650px)"
+            srcset={imageSourceSet(media + 'hero-garden-portrait.webp') || media + 'hero-garden-portrait.webp'}
+            sizes="max(100vw, 57vh)"
+            width="920"
+            height="1635"
+          />
+          <ResponsiveImage sizes="max(100vw, 178vh)"
+            class="hero-back"
+            src={media + 'hero-garden.webp'}
+            alt=""
+            fetchpriority="high"
+            width="1672"
+            height="941"
+          />
+        </picture>
+        <div class="hero-shade"></div>
+        <div
+          class="flight-stage"
+          id="flight-stage"
+          aria-label="A flying mosquito in three dimensions"
+        >
+          <div class="actor-poster"></div>
+        </div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span></span>
+              <span data-hero-label>{beats[0][0]}</span>
+            </div>
+            <h1 id="hero-heading">
+              <span data-hero-first>{beats[0][1]}</span>
+              <em data-hero-second>{beats[0][2]}</em>
+            </h1>
+            <p data-hero-desc>{beats[0][3]}</p>
+            <div class="hero-actions">
+              <a href="/products/" class="story-btn light">
+                Explore products <Icon name="diagonal" size={17} />
+              </a>
+              <a href={quote} target="_blank" rel="noopener" class="hero-quote">
+                <Icon name="whatsapp" size={18} /> Get a quote
+              </a>
+            </div>
+            <button class="film-link" data-feeding-open hidden>
+              <Icon name="play" size={15} /> Watch the feeding film
+            </button>
+          </div>
+          <div class="specimen-label" aria-hidden="true">
+            <i></i>
+            <span>
+              Culicidae<small>Mosquito family</small>
+            </span>
+          </div>
+          <button
+            class="bait"
+            aria-label="Move the mosquito's target"
+            title="Move the flight target"
+          >
+            <Icon name="drop" size={17} />
+          </button>
+          <div class="hero-footer">
+            <a href="#jungle" class="story-scroll">
+              <span class="down-icon">
+                <Icon name="down" size={16} />
+              </span>{' '}
+              Explore the story
+            </a>
+            <div class="beat-picker" aria-label="Mosquito story beats">
+              {beats.map((b, i) => (
+                <button
+                  aria-label={'Show ' + b[1] + ' ' + b[2]}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  data-beat={i}
+                ></button>
+              ))}
+            </div>
+            <button class="chapter-open" aria-label="Choose a story chapter">
+              <Icon name="menu" size={15} /> Chapters
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script
+      type="application/json"
+      id="flight-beats"
+      set:html={JSON.stringify(beats)}
+    />
+    <button
+      class="story-dock chapter-open"
+      hidden
+      aria-label="Choose a story chapter"
+    >
+      <Icon name="menu" size={14} />
+      <span class="dock-current">01 / 12</span>
+    </button>
+    <dialog id="chapter-dialog" class="story-dialog chapter-dialog">
+      <form method="dialog">
+        <button aria-label="Close chapters">
+          <Icon name="close" />
+        </button>
+      </form>
+      <h2>Explore the story</h2>
+      <nav>
+        {chapters.map(([id, label]) => (
+          <a href={'#' + id}>
+            {label}
+            <Icon name="diagonal" size={15} />
+          </a>
+        ))}
+      </nav>
+    </dialog>
+    <dialog id="feeding-dialog" class="story-dialog">
+      <form method="dialog">
+        <button aria-label="Close film">
+          <Icon name="close" />
+        </button>
+      </form>
+      <h2>A mosquito feeding</h2>
+      <video
+        src={media + 'feeding.mp4'}
+        data-poster={media + 'feeding.webp'}
+        controls
+        muted
+        playsinline
+        preload="none"
+      ></video>
+    </dialog>
+
+    <section id="jungle" class="jungle-wrap" aria-labelledby="jungle-heading">
+      <div class="jungle-scene">
+        <template data-scene-art><JungleRoomLayers /></template>
+        <noscript><JungleRoomLayers /></noscript>
+        <div class="jungle-film"></div>
+        <div class="scene-corner">
+          <span class="label-line"></span>The jungle room
+        </div>
+        <div class="jungle-title">
+          <h2 id="jungle-heading">
+            <span class="perch-word">Bring in the<i class="tour-perch" data-landing="jungle" aria-hidden="true"></i></span> garden.
+            <br />
+            <em>Leave the insects outside.</em>
+          </h2>
+        </div>
+        <div class="jungle-note">
+          <span class="eyeline">At the threshold</span>
+          <p>
+            An open door brings the outside in. A fitted screen lets you choose
+            what comes through.
+          </p>
+          <a href="#two-nights">
+            See the difference <Icon name="down" size={14} />
+          </a>
+        </div>
+        <button class="look-btn">Enable tilt</button>
+      </div>
+    </section>
+
+    <section id="two-nights" class="story-paper paper-section">
+      <div class="section-lead">
+        <div>
+          <span class="eyeline">The bedroom comparison</span>
+          <h2>
+            Same room. <em><span class="perch-word">Two nights.<i class="tour-perch" data-landing="two-nights" aria-hidden="true"></i></span></em>
+          </h2>
+        </div>
+        <p>
+          Slide between an open window at dusk and the same room with a fitted
+          mosquito screen.
+        </p>
+      </div>
+      <div class="compare" style="--reveal:50%">
+        <ResponsiveImage sizes={bedroomSizes}
+          src={media + 'bedroom-after.webp'}
+          alt="The child sleeps peacefully beside the screened window in the morning light."
+          loading="lazy"
+          width="1600"
+          height="900"
+        />
+        <div class="compare-before">
+          <ResponsiveImage sizes={bedroomSizes}
+            src={media + 'bedroom.webp'}
+            alt="Mosquitoes hover near a restless child beside the unscreened window at dusk."
+            loading="lazy"
+            width="1600"
+            height="900"
+          />
+        </div>
+        <div class="compare-labels">
+          <div><span class="compare-tag left">Without a screen</span></div>
+          <div><span class="compare-tag right">With MOSPRO</span></div>
+        </div>
+        <div class="compare-rule">
+          <span>
+            <Icon name="drag" />
+          </span>
+        </div>
+        <input
+          type="range"
+          aria-label="Reveal unscreened bedroom"
+          aria-valuetext="50 percent without a screen"
+          min="0"
+          max="100"
+          value="50"
+          id="compare-range"
+        />
+      </div>
+      <div class="compare-controls">
+        <button data-compare="100">Before</button>
+        <span>
+          <Icon name="drag" size={17} /> Drag to compare
+        </span>
+        <button data-compare="0">After</button>
+      </div>
+    </section>
+
+    <section
+      id="threshold"
+      class="threshold"
+      aria-label="The moment the room changes"
+    >
+      <div class="threshold-inner">
+        <div class="threshold-glow"></div>
+        <video
+          playsinline
+          muted
+          preload="none"
+          data-poster={media + 'discovery.webp'}
+          data-discovery
+          src={media + 'discovery.mp4'}
+          aria-label="A warm light appears in cupped hands"
+        ></video>
+        <div class="threshold-door" aria-hidden="true">
+          <ResponsiveImage sizes="max(110vw, 176vh)" loading="lazy" src={media + 'bedroom-after.webp'} alt="" />
+          <i></i>
+        </div>
+        <div class="threshold-copy">
+          <span class="eyeline">The discovery</span>
+          <h2>
+            Then the <span class="perch-word">room<i class="tour-perch" data-landing="threshold" aria-hidden="true"></i></span> <em>changed.</em>
+          </h2>
+          <p>Open to the air. Screened at the opening.</p>
+          <button class="plain-media" data-discovery-play>
+            <Icon name="play" size={14} /> Replay the moment
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="net-lab" class="lab paper-section">
+      <div class="section-lead">
+        <div>
+          <span class="eyeline">The net lab</span>
+          <h2>
+            Pull it. <span class="perch-word">Release it.<i class="tour-perch" data-landing="net-lab" aria-hidden="true"></i></span>
+            <br />
+            <em>Feel the difference.</em>
+          </h2>
+        </div>
+        <p>
+          Pull the same way on both nets. Watch where a strand parts and where
+          the mesh springs back.
+        </p>
+      </div>
+      <div class="lab-pair">
+        {[
+          ['ordinary', 'Ordinary net', 'Tear & reset'],
+          ['resilient', 'MOSPRO net', 'Stretch & release'],
+        ].map(([id, label, hint]) => (
+          <div class={'lab-panel ' + id}>
+            <header>
+              <h3>{label}</h3>
+              <span>{hint}</span>
+            </header>
+            <canvas
+              data-cloth={id}
+              aria-label={label + ' interactive cloth'}
+            ></canvas>
+            <footer>
+              <button data-pull={id}>
+                <Icon name="touch" size={15} /> Try a pull
+              </button>
+              <button data-reset={id}>Reset</button>
+              <span class="cloth-status" aria-live="polite"></span>
+            </footer>
+          </div>
+        ))}
+      </div>
+      <div class="lab-weave">
+        <div>
+          <span class="eyeline">Material close-up</span>
+          <h3>Feel the weave.</h3>
+          <p>Press into the mesh, drag the strands, then lift to feel them settle.</p>
+          <button data-pull="weave">
+            Try a press <Icon name="touch" size={15} />
+          </button>
+        </div>
+        <div class="weave-sample">
+          <canvas
+            data-cloth="weave"
+            aria-label="Close-up of woven threads. Press and drag to stretch them, or use the Try a press button."
+          ></canvas>
+        </div>
+      </div>
+      <p class="fine-note">Interactive material illustration.</p>
+    </section>
+
+    <section id="benefits" class="benefit-track">
+      <div class="benefits benefit-pane paper-section">
+        <div class="section-lead">
+          <div>
+            <span class="eyeline">Why choose screening?</span>
+            <h2>
+              Keep the breeze.
+              <br />
+              <em>Skip the spray <span class="perch-word">routine.<i class="tour-perch" data-landing="benefits" aria-hidden="true"></i></span></em>
+            </h2>
+          </div>
+        </div>
+        <ScreeningBenefits />
+        <details class="benefit-compare">
+          <summary>Compare a screen with recurring mosquito products</summary>
+          <div>
+            <p>
+              <strong>Fitted screen</strong>A physical barrier sits across an
+              opening. Keep the mesh and frame clean and in good repair.
+            </p>
+            <p>
+              <strong>Sprays, coils & refills</strong>Applied or replaced
+              according to their instructions. Your own purchase history can
+              help you compare recurring costs.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="life-after" class="life" data-mood="morning">
+      <div class="life-sticky">
+        <div class="life-scenery">
+          {moods.map(([id, , , desc, img], i) => (
+            <div
+              data-mood-scene={id}
+              class:list={['mood-scene', { selected: i === 0 }]}
+            >
+              <ResponsiveImage sizes="max(108vw, 186vh)" loading="lazy" src={media + img} alt={desc} />
+              {i === 0 && (
+                <video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  src={media + 'morning.mp4'}
+                  aria-hidden="true"
+                ></video>
+              )}
+            </div>
+          ))}
+        </div>
+        <div class="mood-particles" aria-hidden="true">
+          {Array.from({ length: 24 }, (_, i) => (
+            <i style={'--i:' + i}></i>
+          ))}
+        </div>
+        <div class="life-content" aria-live="polite">
+          <span class="eyeline">Life after MOSPRO</span>
+          <h2 data-mood-title>Let the morning in.</h2>
+          <p data-mood-desc>Fresh air through a screened window.</p>
+          <div class="golden-links" hidden>
+            {Object.entries(categories).map(([id, c]) => (
+              <a href={'/products/category/' + id + '/'}>
+                {c.name} <Icon name="diagonal" size={12} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="life-controls">
+          <button data-mood-prev aria-label="Previous mood">
+            ←
+          </button>
+          <div class="mood-tabs" aria-label="Choose time of day">
+            {moods.map(([id, label, title, desc], i) => (
+              <button
+                data-mood-id={id}
+                data-title={title}
+                data-desc={desc}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button data-mood-next aria-label="Next mood">
+            →
+          </button>
+        </div>
+        <button class="life-pause" aria-label="Pause landscape motion">
+          <Icon name="pause" size={16} />
+        </button>
+      </div>
+    </section>
+
+    <section id="openings" class="openings paper-section">
+      <div class="section-lead">
+        <div>
+          <span class="eyeline">The product collection</span>
+          <h2>
+            Find <em>your opening.</em>
+          </h2>
+        </div>
+        <a href="/products/" class="line-link">
+          All products <Icon name="diagonal" size={16} />
+        </a>
+      </div>
+      <div class="opening-layout">
+        <div class="house-diagram">
+          <ResponsiveImage sizes="(max-width: 600px) calc(100vw - 42px), min(50vw, 835px)" frameRatio={1.2}
+            src={media + 'house.webp'}
+            alt="Architectural model of a home with a balcony, door, windows and pergola"
+            loading="lazy"
+          />
+          {Object.entries(categories).map(([id, c]) => (
+            <button
+              class={'house-hot hot-' + id}
+              data-house={id}
+              aria-label={'Show ' + c.name + ' products'}
+              aria-pressed={id === 'windows' ? 'true' : 'false'}
+            >
+              <Icon name="plus" size={17} />
+            </button>
+          ))}
+        </div>
+        <div class="opening-picker">
+          <div class="opening-tabs">
+            {Object.entries(categories).map(([id, c]) => (
+              <button
+                data-house={id}
+                aria-pressed={id === 'windows' ? 'true' : 'false'}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+          {Object.entries(categories).map(([id, c]) => (
+            <div data-opening={id} hidden={id !== 'windows'}>
+              <h3>{c.name}</h3>
+              <p>{c.blurb}</p>
+              <ul>
+                {products
+                  .filter((p) => p.categories.includes(id as Category))
+                  .map((p) => (
+                    <li>
+                      <a href={productUrl(p.slug, id as Category)}>
+                        {p.name}
+                        <Icon name="diagonal" size={16} />
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+              <a class="line-link" href={'/products/category/' + id + '/'}>
+                Explore {c.name.toLowerCase()} <Icon name="arrow" size={14} />
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="savings" class="savings paper-section">
+      <div class="savings-layout">
+        <div class="printer-stage">
+          <div class="printer-land" aria-hidden="true">
+            <ResponsiveImage src={media + 'afternoon.webp'} alt="" loading="lazy"
+              sizes="(max-width: 650px) 155vw, max(820px, 86vw)" />
+          </div>
+          <div class="printer">
+            <span>MOSPRO</span>
+            <output data-printer-total>KSh 0</output>
+            <i></i>
+          </div>
+          <div class="receipt" data-receipt>
+            <div class="receipt-word">MOSPRO</div>
+            <div class="receipt-sub">RECURRING SPEND</div>
+            <dl>
+              <div>
+                <dt>Monthly products</dt>
+                <dd data-slip-month>KSh 0</dd>
+              </div>
+              <div>
+                <dt>Period</dt>
+                <dd data-slip-period>{savings.horizonsInMonths[0]} months</dd>
+              </div>
+              <div>
+                <dt>Current spend</dt>
+                <dd data-slip-total>KSh 0</dd>
+              </div>
+            </dl>
+            <strong data-slip-main>KSh 0</strong>
+            <div class="receipt-bar"></div>
+            <small>YOUR COMPARISON</small>
+          </div>
+        </div>
+        <div class="savings-inputs">
+          <span class="eyeline">The spending receipt</span>
+          <h2>
+            What does another year of <em>refills cost?</em>
+          </h2>
+          <p>
+            Enter what you spend on coils, sprays and plug-in refills. Tear off
+            your receipt and ask MOSPRO to price your openings.
+          </p>
+          <label>
+            Monthly mosquito-product spend{' '}
+            <span class="money-field">
+              <span>KSh</span>
+              <input
+                type="number"
+                min="0"
+                max="10000000"
+                step="any"
+                inputmode="decimal"
+                id="monthly-spend"
+                placeholder="0"
+              />
+            </span>
+          </label>
+          <button
+            class="receipt-example"
+            data-example-spend={prices.savingsDemoMonthly}
+            type="button"
+          >
+            Try an example amount
+          </button>
+          <fieldset>
+            <legend>Comparison period</legend>
+            <div class="horizon">
+              {savings.horizonsInMonths.map((m, i) => (
+                <button
+                  data-months={m}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  {m / 12} {m === 12 ? 'year' : 'years'}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <details>
+            <summary>Compare with a fitted-screen quote</summary>
+            <label>
+              Fitted-screen quote (KSh)
+              <input
+                type="number"
+                min="0"
+                step="any"
+                id="screen-quote"
+                placeholder="Enter your quote"
+              />
+            </label>
+            <label>
+              Ongoing monthly spend after fitting, including upkeep (KSh)
+              <input
+                type="number"
+                min="0"
+                step="any"
+                id="retained-spend"
+                placeholder="Enter your estimate"
+              />
+            </label>
+          </details>
+          <p id="savings-result" aria-live="polite"></p>
+          <button class="story-btn dark" id="tear-receipt">
+            Tear off receipt <Icon name="down" size={15} />
+          </button>
+          <a
+            class="story-btn dark"
+            id="share-receipt"
+            href={quote}
+            target="_blank"
+            rel="noopener"
+            hidden
+          >
+            Send this comparison <Icon name="whatsapp" size={17} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery paper-section">
+      <div class="section-lead">
+        <div>
+          <span class="eyeline">The installation gallery</span>
+          <h2>
+            Made for <em>real spaces.</em>
+          </h2>
+        </div>
+        <div class="rail-nav">
+          <button
+            data-rail="project-rail"
+            data-way="-1"
+            aria-label="Previous installation"
+          >
+            ←
+          </button>
+          <button
+            data-rail="project-rail"
+            data-way="1"
+            aria-label="Next installation"
+          >
+            →
+          </button>
+        </div>
+      </div>
+      <div class="gallery-rail" id="project-rail">
+        {shots.map(([img, title, status], i) => (
+          <button
+            data-gallery-index={i}
+            data-src={media + img}
+            data-title={title}
+            data-status={status}
+          >
+            <ResponsiveImage sizes="(max-width: 600px) max(260px, 78vw), min(34vw, 500px)" frameRatio={4 / 3} loading="lazy" src={media + img} alt={title} />
+            <span>
+              {title}
+              <small>{status}</small>
+            </span>
+            <i>
+              <Icon name="plus" size={18} />
+            </i>
+          </button>
+        ))}
+      </div>
+      <div class="reviews">
+        <div>
+          <span class="eyeline">Sample testimonials</span>
+          <h3>In their space.</h3>
+        </div>
+        <div>
+          {reviews.map(([body, person, role], i) => (
+            <figure data-review={i} hidden={i !== 0}>
+              <blockquote>“{body}”</blockquote>
+              <figcaption>
+                {person} <span>· {role} · Sample testimonial</span>
+              </figcaption>
+            </figure>
+          ))}
+          <div class="review-pages">
+            {reviews.map(([, person], i) => (
+              <button
+                aria-label={'Read sample from ' + person}
+                data-review-button={i}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              ></button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog id="gallery-dialog" class="story-dialog gallery-dialog">
+      <form method="dialog">
+        <button aria-label="Close photograph">
+          <Icon name="close" />
+        </button>
+      </form>
+      <img alt="" />
+      <p></p>
+      <div class="rail-nav">
+        <button data-lightbox-way="-1" aria-label="Previous photograph">
+          ←
+        </button>
+        <button data-lightbox-way="1" aria-label="Next photograph">
+          →
+        </button>
+      </div>
+    </dialog>
+
+    <section id="small-world" class="small-world paper-section">
+      <div class="island-layout">
+        <div>
+          <span class="eyeline">The insect guide</span>
+          <h2>
+            A small world <em>worth knowing.</em>
+          </h2>
+          <p>
+            Look closer at the insects around your home. Choose a habitat to
+            meet one of its visitors.
+          </p>
+          <div class="habitats">
+            {[
+              ['garden', 'Garden leaves'],
+              ['water', 'Standing water'],
+              ['light', 'Evening light'],
+            ].map(([id, label]) => (
+              <button data-habitat={id} aria-pressed="false">
+                {label}
+              </button>
+            ))}
+          </div>
+          <p class="habitat-fact" aria-live="polite"></p>
+          <a class="line-link" href="/insects/">
+            Open the insect guide <Icon name="diagonal" size={15} />
+          </a>
+        </div>
+        <GardenIsland />
+      </div>
+      <div class="journal-top">
+        <h3>From the journal</h3>
+        <a href="/blog/" class="line-link">
+          All stories <Icon name="diagonal" size={14} />
+        </a>
+      </div>
+      <div class="journal-row">
+        {stories.map(({slug, image: img, title}) => (
+          <a href={'/blog/' + slug + '/'}>
+            <ResponsiveImage sizes="(max-width: 600px) 60px, (max-width: 800px) 48px, 65px" frameRatio={1}
+              src={'/media/editorial/' + img + '.webp'}
+              alt=""
+              loading="lazy"
+            />
+            <span>{title}</span>
+            <Icon name="diagonal" size={17} />
+          </a>
+        ))}
+      </div>
+    </section>
+    <section id="home-at-rest" class="guardian">
+      <ResponsiveImage sizes={guardianSizes}
+        src={media + 'guardian.webp'}
+        alt="A warmly lit home overlooking a garden at dusk"
+        loading="lazy"
+      />
+      <template data-scene-art><div class="guardian-grass" aria-hidden="true"><ResponsiveImage sizes={guardianSizes} src={media + 'guardian.webp'} loading="lazy" alt="" /></div></template>
+      <noscript><div class="guardian-grass" aria-hidden="true"><ResponsiveImage sizes={guardianSizes} src={media + 'guardian.webp'} loading="lazy" alt="" /></div></noscript>
+      <template data-scene-art><span class="guardian-visitor" aria-hidden="true"></span></template>
+      <noscript><span class="guardian-visitor" aria-hidden="true"></span></noscript>
+      <div class="guardian-copy">
+        <span class="eyeline">MOSPRO · Ongata Rongai</span>
+        <h2>
+          Make room for a <em>quieter evening.</em>
+        </h2>
+        <p>
+          Tell us about your opening. We’ll help you choose a screen that fits.
+        </p>
+        <a href={quote} class="story-btn light" rel="noopener" target="_blank">
+          <Icon name="whatsapp" size={17} /> Get my estimate
+        </a>
+        <a href="tel:+254716511346" class="guardian-call">
+          +254 716 511 346
+        </a>
+      </div>
+    </section>
+  </main>
+  <script>
+    import '../components/home/story';
+  </script>
+</Base>

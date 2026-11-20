@@ -1,0 +1,56 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import {
+  categories,
+  imagePath,
+  productUrl,
+  type Product,
+  type Category,
+} from '../../data/products';
+import { whatsappUrl } from '../../lib/wa';
+interface Props {
+  product: Product;
+  category?: Category;
+}
+const { product: p, category } = Astro.props;
+const url = productUrl(p.slug, category);
+---
+
+<article
+  class="product-card"
+  data-product-card
+  data-purpose={p.purpose}
+  data-categories={p.categories.join(' ')}
+>
+  <a class="card-photo" href={url} aria-label={'View ' + p.name}>
+    <ResponsiveImage sizes="(max-width: 430px) calc(100vw - 36px), (max-width: 980px) 46vw, min(30vw, 432px)" frameRatio={1.4}
+      src={imagePath(p.photo)}
+      alt={p.photoLabel}
+      loading="lazy"
+      width="640"
+      height="480"
+    />
+    <span aria-hidden="true">↗</span>
+  </a>
+  <div class="card-meta">{p.purpose}</div>
+  <h3>
+    <a href={url}>{p.name}</a>
+  </h3>
+  <p>{p.intro}</p>
+  <div class="card-bottom">
+    <span>{p.categories.map((k) => categories[k].name).join(' · ')}</span>
+    <a
+      href={whatsappUrl(
+        'Hello MOSPRO, I would like a quote for ' +
+          p.name +
+          (category ? ' for ' + categories[category].name : '') +
+          '. Please help me measure my opening.',
+      )}
+      target="_blank"
+      rel="noopener"
+      aria-label={'Ask about ' + p.name}
+    >
+      Ask for a quote ↗
+    </a>
+  </div>
+</article>

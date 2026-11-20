@@ -1,0 +1,11 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+---
+<div class="room-camera" role="img" aria-label="A sunlit garden seen through the open doors of a fern-filled Kenyan living room">
+  <div class="room-framing" aria-hidden="true">
+    <ResponsiveImage sizes="max(65vw, 108vh)" class="room-garden" src="/media/depth/garden.webp" loading="lazy" alt="" />
+    <ResponsiveImage sizes="max(134vw, 239vh)" class="room-interior" src="/media/depth/interior.webp" loading="lazy" alt="" />
+  </div>
+  <ResponsiveImage sizes="max(80vw, 148vh)" class="room-fronds" src="/media/depth/near.webp" loading="lazy" alt="" />
+  <ResponsiveImage sizes="max(91vw, 167vh)" class="room-leaves" src="/media/depth/leaves.webp" loading="lazy" alt="" />
+</div>

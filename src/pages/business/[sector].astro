@@ -1,0 +1,141 @@
+---
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import FieldDiagram from '../../components/editorial/FieldDiagram.astro';
+import Base from '../../layouts/Base.astro';
+import { sectors } from '../../data/editorial/sectors';
+import { media, productName, productLink } from '../../data/editorial/library';
+import { whatsappUrl } from '../../lib/wa';
+import '../../styles/editorial.css';
+export function getStaticPaths() {
+  return sectors.map((s) => ({ params: { sector: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const message =
+  'Hello MOSPRO, I would like a site survey for ' +
+  s.name.toLowerCase() +
+  '.\nOpenings to assess: ' +
+  s.spots.join(', ') +
+  '.\nMy location: \nPage: ' + import.meta.env.PUBLIC_SITE_ORIGIN + '/business/' +
+  s.slug +
+  '/';
+---
+
+<Base
+  title={s.name + ' screening solutions | MOSPRO'}
+  description={s.intro}
+  image={media(s.image)}
+  whatsappMessage={message}
+>
+  <main class="ed-shell ed-wrap">
+    <a class="ed-crumb" href="/business/">
+      ← Business solutions
+    </a>
+    <header class="ed-sector-feature ed-sector-hero">
+      <ResponsiveImage sizes="(max-width: 610px) max(92vw, 650px), min(92vw, 1340px)"
+        src={media(s.image)}
+        width="1400"
+        height="850"
+        alt={'Illustrative setting for ' + s.name.toLowerCase()}
+      />
+      <div>
+        <span class="ed-kicker">For businesses</span>
+        <h1>{s.name}</h1>
+        <p>{s.line}</p>
+        <a
+          class="ed-button light"
+          href={whatsappUrl(message)}
+          target="_blank"
+          rel="noopener"
+        >
+          Discuss a site visit ↗
+        </a>
+      </div>
+    </header>
+    <div class="ed-sector-intro">
+      <span class="ed-kicker">Openings to assess</span>
+      <h2>{s.intro}</h2>
+    </div>
+    <FieldDiagram type="survey" labels={s.spots} />
+    <div class="ed-opening-grid">
+      {s.spots.map((spot, i) => (
+        <article>
+          <span class="ed-opening-icon" aria-hidden="true">
+            {i === 0 ? '⊞' : i === 1 ? '◧' : '▥'}
+          </span>
+          <h3>{spot}</h3>
+          <p>{s.details[i]}</p>
+        </article>
+      ))}
+    </div>
+    <section class="ed-survey">
+      <div>
+        <span class="ed-kicker">The site survey</span>
+        <h2>
+          From opening
+          <br />
+          to installation.
+        </h2>
+      </div>
+      <ol>
+        <li>
+          <strong>Share your layout.</strong>
+          <p>
+            Label each room and send photographs of the inside and outside of
+            the frame.
+          </p>
+        </li>
+        <li>
+          <strong>Walk the space together.</strong>
+          <p>
+            Review sizes, clearance and the route people use around the openings
+            with the fitter.
+          </p>
+        </li>
+        <li>
+          <strong>Review your proposal.</strong>
+          <p>
+            Compare product, finish, quantity, installation scope and the quoted
+            total before scheduling work.
+          </p>
+        </li>
+      </ol>
+    </section>
+    <div class="ed-sector-tail">
+      <section>
+        <span class="ed-kicker">Suitable options</span>
+        <h2>Products to explore</h2>
+        {s.products.map((product) => (
+          <a class="ed-product-link" href={productLink(product)}>
+            {productName[product]} <span>↗</span>
+          </a>
+        ))}
+      </section>
+      <section>
+        <span class="ed-kicker">Site planning</span>
+        <h2>Questions before fitting</h2>
+        <details open>
+          <summary>{s.question}</summary>
+          <p>{s.answer}</p>
+        </details>
+        <details>
+          <summary>What should a quotation include?</summary>
+          <p>
+            A description of each opening, selected material and mechanism,
+            quantity, fitting scope and the agreed price basis.
+          </p>
+        </details>
+      </section>
+    </div>
+    <div class="ed-cta">
+      <h2>Plan your site visit.</h2>
+      <a
+        class="ed-button light"
+        href={whatsappUrl(message)}
+        target="_blank"
+        rel="noopener"
+      >
+        Contact MOSPRO on WhatsApp ↗
+      </a>
+    </div>
+  </main>
+</Base>

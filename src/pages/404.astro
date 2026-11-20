@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page not found"
+  description="Find MOSPRO products and contact details."
+>
+  <main>
+    <p>404</p>
+    <h1>This page has moved.</h1>
+    <a href="/products/">Browse the products</a>
+    <a href="/">Return home</a>
+  </main>
+</Base>
+<style>
+  main {
+    min-height: 58vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+    padding: 50px 18px;
+  }
+  main p,
+  main h1 {
+    width: 100%;
+    margin: 0;
+  }
+  main h1 {
+    font: clamp(48px, 7vw, 90px)/1.05 var(--display);
+  }
+  main a {
+    border-bottom: 1px solid;
+    margin-top: 16px;
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import articles from '../../data/editorial/articles.json';
+import StoryCard from '../../components/editorial/StoryCard.astro';
+import { media } from '../../data/editorial/library';
+import '../../styles/editorial.css';
+const lead = articles[9];
+const leadSlugs = [11, 12, 10, 0];
+const others = articles.filter((_, i) => i !== 9 && !leadSlugs.includes(i));
+---
+
+<Base
+  title="The MOSPRO Journal | Insects and open spaces"
+  description="Field notes on insects, everyday openings and choosing a screen for your home."
+  image={media('moth')}
+>
+  <main class="ed-shell ed-wrap journal">
+    <div class="ed-intro">
+      <div>
+        <span class="ed-kicker">MOSPRO / Journal</span>
+        <h1>
+          The <em>journal.</em>
+        </h1>
+      </div>
+      <p>
+        Field notes on insects, the spaces we share with them, and the screens
+        that make a difference.
+      </p>
+    </div>
+    <div class="ed-mosaic" id="ed-feature">
+      <div class="ed-side">
+        {leadSlugs.slice(0, 2).map((i) => (
+          <StoryCard article={articles[i]} />
+        ))}
+      </div>
+      <StoryCard article={lead} featured />
+      <div class="ed-side">
+        {leadSlugs.slice(2).map((i) => (
+          <StoryCard article={articles[i]} />
+        ))}
+      </div>
+    </div>
+    <section id="all-stories" class="ed-listing">
+      <div class="ed-section-title">
+        <div>
+          <span class="ed-kicker">Reading room</span>
+          <h2>All stories</h2>
+        </div>
+        <label class="ed-search">
+          <span aria-hidden="true">⌕</span>
+          <span class="ed-assist">Search articles</span>
+          <input type="search" id="ed-search" placeholder="Search articles" />
+        </label>
+      </div>
+      <div class="ed-filters" aria-label="Filter articles">
+        {['All', ...new Set(articles.map((a) => a.category))].map((t, i) => (
+          <button data-filter={t} aria-pressed={i === 0}>
+            {t}
+          </button>
+        ))}
+      </div>
+      <span class="ed-count" id="ed-count" aria-live="polite">
+        20 stories
+      </span>
+      <div class="ed-cards" id="ed-results">
+        {[...others, lead, ...leadSlugs.map((i) => articles[i])].map((a) => (
+          <StoryCard article={a} />
+        ))}
+      </div>
+      <p id="ed-none" hidden>
+        No stories match these filters. Try a shorter search or choose another
+        topic.
+      </p>
+    </section>
+  </main>
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#ed-search')!;
+    const list = document.querySelector('#ed-results')!;
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    let topic = 'All';
+    function filter() {
+      const q = search.value.toLowerCase().trim();
+      let n = 0;
+      for (const a of list.querySelectorAll<HTMLElement>('a')) {
+        a.hidden = !(
+          a.dataset.search!.includes(q) &&
+          (topic === 'All' || a.dataset.topic === topic)
+        );
+        if (!a.hidden) n++;
+      }
+      document.querySelector('#ed-count')!.textContent =
+        n + (n === 1 ? ' story' : ' stories');
+      (document.querySelector('#ed-none') as HTMLElement).hidden = n !== 0;
+    }
+    search.addEventListener('input', filter);
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        topic = b.dataset.filter!;
+        buttons.forEach((el) =>
+          el.setAttribute('aria-pressed', String(el === b)),
+        );
+        filter();
+      }),
+    );
+  </script>
+</Base>

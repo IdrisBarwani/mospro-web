@@ -1,0 +1,111 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import '../../styles/depth.css';
+import { media } from '../../data/editorial/library';
+---
+
+<div class="ed-island" aria-label="Explore a miniature garden habitat">
+  <ResponsiveImage sizes="(max-width: 610px) max(92vw, 900px), min(92vw, 1340px)"
+    class="island-poster"
+    src={media('forest')}
+    alt="Forest habitat with soft light across the canopy"
+    width="1280"
+    height="720"
+  />
+  <ResponsiveImage sizes="(max-width: 750px) min(92vw, 300px), min(53vw, 540px)"
+    class="island-fallback"
+    src="/media/depth/island.webp"
+    width="768"
+    height="768"
+    loading="lazy"
+    alt=""
+  />
+  <div
+    class="island-canvas"
+    tabindex="0"
+    role="group"
+    aria-label="Rotate the three-dimensional habitat with a drag or the left and right arrow keys"
+  ></div>
+  <div class="island-copy">
+    <span class="ed-kicker">Habitat explorer</span>
+    <h2>
+      From garden <br />
+      to <em>doorstep.</em>
+    </h2>
+    <p>Select a habitat to discover its visitors.</p>
+  </div>
+  <div class="island-controls">
+    <button data-hab="garden" aria-pressed="false">
+      Garden
+    </button>
+    <button data-hab="water" aria-pressed="false">
+      Standing water
+    </button>
+    <button data-hab="threshold" aria-pressed="false">
+      Doorstep
+    </button>
+    <button data-hab="all" aria-pressed="true">
+      Show all
+    </button>
+  </div>
+  <div class="island-caption" aria-live="polite"></div>
+</div>
+<script>
+  const view = document.querySelector<HTMLElement>('.ed-island')!;
+  const canvas = view.querySelector<HTMLElement>('.island-canvas')!;
+  let current = 'all';
+  let tileActive = false;
+  type SceneApi = {
+    set: (id: string) => void;
+    active: (b: boolean) => void;
+    dispose: () => void;
+  };
+  let api: SceneApi | undefined;
+  const obs = new IntersectionObserver(
+    (entries) => {
+      tileActive = entries[0].isIntersecting;
+      api?.active(tileActive);
+      if (tileActive && !api && !canvas.dataset.started) {
+        canvas.dataset.started = 'true';
+        import('./island-scene')
+          .then(async (m) => {
+            api = m.startIsland(canvas);
+            api.set(current);
+            api.active(tileActive);
+            canvas.classList.add('ready');
+          })
+          .catch(() => {
+            canvas.hidden = true;
+          });
+      }
+    },
+    { threshold: 0.02 },
+  );
+  obs.observe(view);
+  const labels: Record<string, string> = {
+    garden: 'Leaves and flowers shelter visitors between flights.',
+    water: 'Water-holding containers can support developing mosquitoes.',
+    threshold: 'Light and foot traffic meet at a doorway.',
+    all: '',
+  };
+  function update(id: string) {
+    current = id;
+    api?.set(id);
+    view
+      .querySelectorAll<HTMLButtonElement>('[data-hab]')
+      .forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.hab === id)),
+      );
+    view.querySelector('.island-caption')!.textContent = labels[id];
+    window.dispatchEvent(new CustomEvent('mospro-habitat', { detail: id }));
+  }
+  view
+    .querySelectorAll<HTMLButtonElement>('[data-hab]')
+    .forEach((b) => b.addEventListener('click', () => update(b.dataset.hab!)));
+  window.addEventListener('pagehide', (event) => {
+    if (!event.persisted) {
+      api?.dispose();
+      obs.disconnect();
+    }
+  });
+</script>

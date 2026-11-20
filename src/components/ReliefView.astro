@@ -1,0 +1,27 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+interface Props {
+  kind: 'hotel';
+  src: string;
+  alt: string;
+}
+const { src, alt } = Astro.props;
+---
+
+<span class="relief-view relief-hotel" data-relief="hotel">
+  <ResponsiveImage sizes="(max-width: 610px) max(92vw, 650px), min(92vw, 1340px)"
+    class="relief-photo"
+    src={src}
+    alt={alt}
+    loading="eager"
+    decoding="async"
+    width="1400"
+    height="933"
+  />
+</span>
+<script>
+  import { observeRelief } from './relief';
+  document
+    .querySelectorAll<HTMLElement>('[data-relief="hotel"]')
+    .forEach(observeRelief);
+</script>

@@ -1,0 +1,365 @@
+[
+  {
+    "slug": "anopheles",
+    "page": "https://en.wikipedia.org/wiki/Anopheles_gambiae",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/AnophelesGambiaemosquito.jpg",
+    "dimensions": [
+      700,
+      458
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:AnophelesGambiaemosquito.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "aedes",
+    "page": "https://en.wikipedia.org/wiki/Aedes_aegypti",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Aedes_aegypti.jpg",
+    "dimensions": [
+      1440,
+      960
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Aedes_aegypti.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "culex",
+    "page": "https://en.wikipedia.org/wiki/Culex_pipiens",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Culex_pipiens_2007-1.jpg",
+    "dimensions": [
+      523,
+      440
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Culex_pipiens_2007-1.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "house-fly",
+    "page": "https://en.wikipedia.org/wiki/Housefly",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Common_house_fly%2C_Musca_domestica.jpg",
+    "dimensions": [
+      1440,
+      1093
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Common_house_fly%2C_Musca_domestica.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "blowfly",
+    "page": "https://en.wikipedia.org/wiki/Common_green_bottle_fly",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Common_green_bottle_flies_%28Lucilia_sericata%29_female_left_and_male_B%C3%BCrgerpark.jpg",
+    "dimensions": [
+      1440,
+      960
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Common_green_bottle_flies_%28Lucilia_sericata%29_female_left_and_male_B%C3%BCrgerpark.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "moth",
+    "page": "https://en.wikipedia.org/wiki/Atlas_moth",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Attacus_atlas_qtl3.jpg",
+    "dimensions": [
+      1440,
+      1065
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Attacus_atlas_qtl3.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "ant",
+    "page": "https://en.wikipedia.org/wiki/Nuptial_flight",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Meat_eater_ant_nest_swarming.jpg",
+    "dimensions": [
+      1440,
+      960
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Meat_eater_ant_nest_swarming.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "wasp",
+    "page": "https://en.wikipedia.org/wiki/Paper_wasp",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Wasp_colony.jpg",
+    "dimensions": [
+      973,
+      1100
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Wasp_colony.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "bee",
+    "page": "https://en.wikipedia.org/wiki/Western_honey_bee",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Apis_mellifera_Western_honey_bee.jpg",
+    "dimensions": [
+      1323,
+      1100
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "cockroach",
+    "page": "https://en.wikipedia.org/wiki/American_cockroach",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/American-cockroach.jpg",
+    "dimensions": [
+      1000,
+      605
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:American-cockroach.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "stink-bug",
+    "page": "https://en.wikipedia.org/wiki/Brown_marmorated_stink_bug",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Pentatomidae_-_Halyomorpha_halys-001.JPG",
+    "dimensions": [
+      1099,
+      1100
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Pentatomidae_-_Halyomorpha_halys-001.JPG",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "cricket",
+    "page": "https://en.wikipedia.org/wiki/Gryllus_bimaculatus",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/27/African.field.cricket.arp.jpg",
+    "dimensions": [
+      1289,
+      1100
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:African.field.cricket.arp.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "earwig",
+    "page": "https://en.wikipedia.org/wiki/Forficula_auricularia",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/European_earwig_%2881241%29.jpg",
+    "dimensions": [
+      890,
+      1100
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:European_earwig_%2881241%29.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "atlas-larva",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Attacus-atlas-caterpillar.jpg",
+    "dimensions": [
+      666,
+      875
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Attacus-atlas-caterpillar.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "termite",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/20200403_Termite_and_shed_wings_on_interior_window_sill.png",
+    "dimensions": [
+      747,
+      811
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:20200403_Termite_and_shed_wings_on_interior_window_sill.png",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "paederus",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Paederus_fuscipes_on_the_wall_-_1.jpg",
+    "dimensions": [
+      1440,
+      1080
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Paederus_fuscipes_on_the_wall_-_1.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "termite-flight",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Flying_Termites_after_rain.jpg",
+    "dimensions": [
+      800,
+      532
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Flying_Termites_after_rain.jpg",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "homes",
+    "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "hotels",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "clinics",
+    "image": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "schools",
+    "image": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "restaurants",
+    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "kitchens",
+    "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "offices",
+    "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "warehouses",
+    "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "properties",
+    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "community",
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "forest",
+    "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "leaf",
+    "image": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1400&q=82",
+    "status": "Illustrative setting"
+  },
+  {
+    "slug": "magnetic-detail",
+    "status": "MOSPRO project brochure, page 3"
+  },
+  {
+    "slug": "termite-damage",
+    "credit": "https://commons.wikimedia.org/wiki/File:Termite_damage.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Termite_damage.JPG",
+    "status": "Reference photograph"
+  },
+  {
+    "slug": "mosquito-pupae",
+    "page": "https://commons.wikimedia.org/wiki/File:Underwater_view_of_mosquito_pupae_in_standing_water.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Underwater_view_of_mosquito_pupae_in_standing_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": [
+      1460,
+      564
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Underwater_view_of_mosquito_pupae_in_standing_water.jpg",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "dusk-landscape",
+    "page": "https://commons.wikimedia.org/wiki/File:Burwash_Landing_-_Kluane_Lake_-_mosquitoes_at_sunset_(16166873766).jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Burwash_Landing_-_Kluane_Lake_-_mosquitoes_at_sunset_%2816166873766%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": [
+      960,
+      640
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Burwash_Landing_-_Kluane_Lake_-_mosquitoes_at_sunset_(16166873766).jpg",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "mosquito-under-leaf",
+    "page": "https://commons.wikimedia.org/wiki/File:Mosquito_on_a_Leaf_-2.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Mosquito_on_a_Leaf_-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": [
+      1460,
+      973
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Mosquito_on_a_Leaf_-2.JPG",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "mosquito-sensory-organs",
+    "page": "https://commons.wikimedia.org/wiki/File:Female_Mosquito_Head_(1).jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Female_Mosquito_Head_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": [
+      1280,
+      720
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Female_Mosquito_Head_(1).jpg",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "screened-roof-window",
+    "page": "https://commons.wikimedia.org/wiki/File:Window_with_insect_screen.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Window_with_insect_screen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": [
+      1460,
+      1095
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Window_with_insect_screen.JPG",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "fly-on-mesh",
+    "page": "https://commons.wikimedia.org/wiki/File:Fly_on_insect_net_20060621_001.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Fly_on_insect_net_20060621_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": [
+      1460,
+      1095
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Fly_on_insect_net_20060621_001.jpg",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "roller-screen",
+    "page": "https://smartexscreen.com/screen-door/",
+    "image": "https://smartexscreen.com/wp-content/uploads/2026/04/Rectangle-8472-1-1.webp",
+    "dimensions": [
+      428,
+      309
+    ],
+    "credit": "https://smartexscreen.com/screen-door/",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "window-height-measurement",
+    "page": "https://www.workshop.bunnings.com.au/discussion/236933/how-to-build-a-flyscreen-frame",
+    "image": "https://us.v-cdn.net/6038643/uploads/migrated-attachments/4acf1e5e1fe5d48686bd2777d3e4641a.png",
+    "dimensions": [
+      200,
+      200
+    ],
+    "credit": "https://www.workshop.bunnings.com.au/discussion/236933/how-to-build-a-flyscreen-frame",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "brushing-window-screen",
+    "page": "https://www.workshop.bunnings.com.au/discussion/150073/how-to-clean-a-fly-screen",
+    "image": "https://us.v-cdn.net/6038643/uploads/migrated-attachments/126079095aedc43413a0e79de27f76ea.png",
+    "dimensions": [
+      200,
+      200
+    ],
+    "credit": "https://www.workshop.bunnings.com.au/discussion/150073/how-to-clean-a-fly-screen",
+    "status": "Journal reference photograph"
+  },
+  {
+    "slug": "mosquito-coil",
+    "page": "https://commons.wikimedia.org/wiki/File:Mosquito_repellent_spiral.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Mosquito_repellent_spiral.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": [
+      1460,
+      1095
+    ],
+    "credit": "https://commons.wikimedia.org/wiki/File:Mosquito_repellent_spiral.jpg",
+    "status": "Journal reference photograph"
+  }
+]

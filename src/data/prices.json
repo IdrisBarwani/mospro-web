@@ -1,0 +1,263 @@
+{
+  "currency": "KES",
+  "displayCurrency": "KSh",
+  "roundTo": 1,
+  "savingsDemoMonthly": 1000,
+  "products": {
+    "retractable-mosquito-net": {
+      "demo": {
+        "mode": "area",
+        "rate": 3200,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {
+        "Roll-up window blind": {
+          "rate": 3450
+        }
+      },
+      "confirmedOverrides": {}
+    },
+    "mospro-magnetic-net": {
+      "demo": {
+        "mode": "area",
+        "rate": 1500,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {
+        "DIY magnetic kit": {
+          "mode": "unit",
+          "rate": 1900
+        }
+      },
+      "confirmedOverrides": {}
+    },
+    "magnetic-curtain-door": {
+      "demo": {
+        "mode": "unit",
+        "rate": 2500,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {},
+      "confirmedOverrides": {}
+    },
+    "honeycomb-privacy-panel": {
+      "demo": {
+        "mode": "area",
+        "rate": 3600,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {},
+      "confirmedOverrides": {}
+    },
+    "honeycomb-partition-door": {
+      "demo": {
+        "mode": "area",
+        "rate": 4900,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {},
+      "confirmedOverrides": {}
+    },
+    "aluminium-folding-ac-door": {
+      "demo": {
+        "mode": "area",
+        "rate": 7600,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {
+        "Opaque": {
+          "rate": 6900
+        }
+      },
+      "confirmedOverrides": {}
+    },
+    "windproof-zip-screen": {
+      "demo": {
+        "mode": "area",
+        "rate": 8000,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {
+        "Motorised": {
+          "mode": "areaPlusFixed",
+          "perUnitFixed": 12000
+        },
+        "Shading fabric": {
+          "rate": 8500
+        }
+      },
+      "confirmedOverrides": {}
+    },
+    "canvas-balcony-cover": {
+      "demo": {
+        "mode": "area",
+        "rate": 3100,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {},
+      "confirmedOverrides": {}
+    },
+    "balcony-safety-grill": {
+      "demo": {
+        "mode": "area",
+        "rate": 5400,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "confirmed": {
+        "mode": "quoteOnly",
+        "rate": null,
+        "minArea": null,
+        "perUnitFixed": 0,
+        "perOrderFixed": 0,
+        "minimumOrder": null,
+        "installation": "unknown",
+        "tax": "unknown",
+        "taxPercent": null
+      },
+      "demoOverrides": {},
+      "confirmedOverrides": {}
+    }
+  }
+}

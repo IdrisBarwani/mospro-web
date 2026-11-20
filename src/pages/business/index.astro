@@ -1,0 +1,72 @@
+---
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import ReliefView from '../../components/ReliefView.astro';
+import '../../styles/depth.css';
+import Base from '../../layouts/Base.astro';
+import { media } from '../../data/editorial/library';
+import { sectors } from '../../data/editorial/sectors';
+import '../../styles/editorial.css';
+---
+
+<Base
+  title="Screens for homes and business premises | MOSPRO"
+  description="Find screening options for guest rooms, patient waiting areas, commercial kitchens, schools and more."
+  image={media('hotels')}
+  whatsappMessage="Hello MOSPRO, I'd like to arrange a site survey for my property."
+>
+  <main class="ed-shell ed-wrap">
+    <div class="ed-intro">
+      <div>
+        <span class="ed-kicker">MOSPRO / Business solutions</span>
+        <h1>
+          Spaces that <em>work.</em>
+        </h1>
+      </div>
+      <p>
+        Screens for the way people move, work and gather. Choose your setting to
+        plan a site visit.
+      </p>
+    </div>
+    <a
+      class="ed-sector-feature hotel-feature"
+      href="/business/hotels-and-lodges/"
+    >
+      <ReliefView
+        kind="hotel"
+        src={media('hotels')}
+        alt="Open-air hotel setting with guest rooms and a terrace"
+      />
+      <div>
+        <span class="ed-kicker">Hospitality</span>
+        <h2>Hotels & lodges</h2>
+        <p>Screen the balcony. Keep the view.</p>
+        <span class="ed-button light">Explore the setting ↗</span>
+      </div>
+    </a>
+    <section class="ed-listing">
+      <div class="ed-section-title">
+        <h2>Choose your setting</h2>
+      </div>
+      <div class="ed-cards">
+        {sectors.map((s) => (
+          <a class="ed-card" href={'/business/' + s.slug + '/'}>
+            <div class="ed-card-photo">
+              <ResponsiveImage sizes="(max-width: 850px) 45vw, min(30vw, 435px)" frameRatio={1.24}
+                loading="lazy"
+                src={media(s.image)}
+                width="640"
+                height="440"
+                alt=""
+              />
+              <span class="ed-card-arrow">↗</span>
+            </div>
+            <div class="ed-card-copy">
+              <h2>{s.name}</h2>
+              <p>{s.line}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

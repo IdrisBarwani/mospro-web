@@ -1,0 +1,260 @@
+---
+import '../styles/base.css';
+import LocationMap from '../components/LocationMap.astro';
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import { whatsappUrl } from '../lib/wa';
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  ogImage?: string;
+  page?: string;
+  class?: string;
+  whatsappMessage?: string;
+}
+const {
+  title,
+  description = 'Made-to-fit mosquito nets and insect screens for windows, doors, balconies and pergolas in Kenya.',
+  image,
+  ogImage,
+  whatsappMessage,
+} = Astro.props;
+const path = Astro.url.pathname;
+const home = path === '/';
+const page = home ? 'home' : path.split('/')[1];
+const pageTitle = title.toUpperCase().includes('MOSPRO')
+  ? title
+  : title + ' | MOSPRO';
+const canonical = new URL(path, Astro.site);
+const wa = whatsappUrl(whatsappMessage || 'Hello MOSPRO, I would like to discuss screens for my space.');
+const categories = ['Balcony', 'Doors', 'Windows', 'Pergola'];
+const links = [
+  ['For businesses', '/business/'],
+  ['Insect guide', '/insects/'],
+  ['Journal', '/blog/'],
+  ['Contact', '/contact/'],
+];
+---
+
+<!doctype html>
+<html lang="en-KE" data-motion="full" data-quality="full" data-sound="on" data-music="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c211b" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta
+      property="og:image"
+      content={
+        new URL(ogImage || image || '/media/home/hero-garden.webp', canonical)
+          .href
+      }
+    />
+    <meta
+      property="og:type"
+      content={page === 'blog' && path != '/blog/' ? 'article' : 'website'}
+    />
+    <link
+      rel="preload"
+      href="/fonts/InstrumentSerif-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'HomeAndConstructionBusiness',
+        name: site.name,
+        url: canonical.origin,
+        telephone: site.phoneDisplay,
+        email: site.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: site.street,
+          addressLocality: site.locality,
+          addressCountry: site.country,
+        },
+      })}
+    ></script>
+    <script is:inline>
+      const root = document.documentElement;
+      try {
+        for (const key of ['sound', 'music']) {
+          root.dataset[key] = localStorage.getItem('mospro:' + key) === 'off' ? 'off' : 'on';
+        }
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body data-page={page}>
+    <a class="skip-content" href="#site-content">
+      Skip to content
+    </a>
+    <header
+      class:list={['site-header', { 'header-home': home }]}
+      id="site-header"
+    >
+      <div class="header-row">
+        <a href="/" class="site-brand" aria-label="MOSPRO home">
+          <Brand />
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <div class="nav-products">
+            <a
+              href="/products/"
+              aria-current={page === 'products' ? 'page' : undefined}
+            >
+              Products
+            </a>
+            <button
+              id="categories-trigger"
+              aria-expanded="false"
+              aria-controls="category-menu"
+              aria-label="Product categories"
+            >
+              <Icon name="down" size={12} />
+            </button>
+            <div class="nav-popover" hidden id="category-menu">
+              <a href="/products/">
+                All products <Icon name="arrow" size={15} />
+              </a>
+              {categories.map((c) => (
+                <a href={'/products/category/' + c.toLowerCase() + '/'}>{c}</a>
+              ))}
+            </div>
+          </div>
+          {links.map(([label, href]) => (
+            <a
+              href={href}
+              aria-current={path.startsWith(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="header-tools">
+          <div class="audio-controls" role="group" aria-label="Audio">
+            {(['sound', 'music'] as const).map((key) => {
+              const label = key === 'music' ? 'Background music' : 'Sound effects';
+              return (
+                <button type="button" class="audio-toggle" data-audio-toggle={key}
+                  aria-label={label} aria-pressed="true" title={'Mute ' + label.toLowerCase()}>
+                  <Icon name={key} size={19} />
+                </button>
+              );
+            })}
+          </div>
+          <a
+            class="nav-quote"
+            aria-label="Get a quote on WhatsApp"
+            data-global-wa
+            href={wa}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="whatsapp" size={17} />
+            <span>Get a quote</span>
+          </a>
+          <button
+            id="mobile-trigger"
+            aria-label="Open navigation"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+          >
+            <Icon name="menu" size={21} />
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog id="mobile-menu">
+      <div class="mobile-head">
+        <a href="/" aria-label="MOSPRO home">
+          <Brand />
+        </a>
+        <button id="close-mobile" aria-label="Close navigation">
+          <Icon name="close" />
+        </button>
+      </div>
+      <nav aria-label="Mobile navigation">
+        <a href="/products/">Products</a>
+        <div class="mobile-categories">
+          {categories.map((c) => (
+            <a href={'/products/category/' + c.toLowerCase() + '/'}>{c}</a>
+          ))}
+        </div>
+        {links.map(([label, href]) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+      <a
+        class="mobile-quote"
+        data-global-wa
+        href={wa}
+        target="_blank"
+        rel="noopener"
+      >
+        <Icon name="whatsapp" /> Get a quote on WhatsApp
+      </a>
+    </dialog>
+    <div id="site-content" tabindex="-1">
+      <slot />
+    </div>
+    <footer id="site-footer" class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <a class="site-brand" href="/" aria-label="MOSPRO home">
+            <Brand />
+          </a>
+          <p>
+            Made-to-fit screens for homes
+            <br />
+            and businesses in Kenya.
+          </p>
+        </div>
+        <div>
+          <strong>Openings</strong>
+          {categories.map((c) => (
+            <a href={'/products/category/' + c.toLowerCase() + '/'}>{c}</a>
+          ))}
+        </div>
+        <div>
+          <strong>Explore</strong>
+          {links.map(([label, href]) => (
+            <a href={href}>{label}</a>
+          ))}
+        </div>
+        <div>
+          <LocationMap compact />
+          <a href={'tel:+' + site.whatsapp}>{site.phoneDisplay}</a>
+          <a href={'mailto:' + site.email}>{site.email}</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {new Date().getFullYear()} MOSPRO</span>
+        <span id="footer-credit" class="footer-credit">website developed by <strong>Huejet</strong></span>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </footer>
+    <a
+      data-global-wa
+      class="floating-wa"
+      href={wa}
+      aria-label="Request a quote on WhatsApp"
+      target="_blank"
+      rel="noopener"
+    >
+      <Icon name="whatsapp" size={23} />
+    </a>
+    <script src="../lib/shell.ts"></script>
+  </body>
+</html>

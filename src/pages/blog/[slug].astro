@@ -1,0 +1,197 @@
+---
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import Base from '../../layouts/Base.astro';
+import articles from '../../data/editorial/articles.json';
+import credits from '../../data/editorial/credits.json';
+import {
+  media,
+  productName,
+  productLink,
+  sources,
+} from '../../data/editorial/library';
+import FieldDiagram from '../../components/editorial/FieldDiagram.astro';
+import StoryCard from '../../components/editorial/StoryCard.astro';
+import '../../styles/editorial.css';
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const related = articles
+  .filter((d) => d.slug !== a.slug)
+  .sort(
+    (x, y) =>
+      Number(y.category === a.category) - Number(x.category === a.category),
+  )
+  .slice(0, 3);
+const words = [a.intro, ...a.sections.flat(), ...a.keypoints]
+  .join(' ')
+  .split(/\s+/).length;
+const cta =
+  a.cta === 'products'
+    ? ['Explore the screen collection', '/products/']
+    : a.cta === 'insects'
+      ? ['Open the insect guide', '/insects/']
+      : a.cta === 'savings'
+        ? ['Compare your recurring spending', '/#savings']
+        : [
+            'Explore the ' + productName[a.cta].toLowerCase(),
+            productLink(a.cta),
+          ];
+const srcList = a.sources.map(
+  (key: string) => sources[key as keyof typeof sources],
+);
+const imageCredits = credits as Record<string, string>;
+---
+
+<Base
+  title={a.title + ' | MOSPRO Journal'}
+  description={a.intro}
+  image={media(a.image)}
+>
+  <main class="ed-shell ed-wrap ed-article">
+    <div class="ed-progress" aria-hidden="true">
+      <div></div>
+    </div>
+    <a class="ed-crumb" href="/blog/">
+      ← Journal
+    </a>
+    <header class="ed-article-head">
+      <span class="ed-kicker">{a.category}</span>
+      <h1>{a.title}</h1>
+      <p>{a.intro}</p>
+      <div class="ed-byline">
+        MOSPRO Editorial <span>·</span> {Math.max(2, Math.ceil(words / 170))}{' '}
+        min read <span>·</span> 19 November 2026
+      </div>
+    </header>
+    <figure class="ed-cover">
+      <button
+        class="ed-zoom"
+        type="button"
+        aria-label="Enlarge lead photograph"
+      >
+        <ResponsiveImage sizes="min(92vw, 1340px)" frameRatio={1.36}
+          src={media(a.image)}
+          width="1280"
+          height="780"
+          alt={a.imageAlt || ('Photograph for ' + a.title)}
+        />
+        <span aria-hidden="true">⤢</span>
+      </button>
+    </figure>
+    <div class="ed-reading">
+      <aside class="ed-contents">
+        <span class="ed-kicker">In this story</span>
+        {a.sections.map(([heading], i) => (
+          <a href={'#part-' + (i + 1)}>{heading}</a>
+        ))}
+        <a href="#sources">Sources & further reading</a>
+      </aside>
+      <div class="ed-body">
+        {a.sections.map(([heading, copy], i) => (
+          <section id={'part-' + (i + 1)}>
+            <h2>{heading}</h2>
+            <p>{copy}</p>
+            {i === 1 && (
+              <figure class="ed-body-image">
+                <button class="ed-zoom" aria-label="Enlarge field photograph">
+                  <ResponsiveImage sizes="(max-width: 610px) 92vw, min(65vw, 760px)" frameRatio={1.65}
+                    loading="lazy"
+                    src={media(a.second)}
+                    width="800"
+                    height="520"
+                    alt={a.caption}
+                  />
+                  <span aria-hidden="true">⤢</span>
+                </button>
+                <figcaption>{a.caption}</figcaption>
+              </figure>
+            )}
+          </section>
+        ))}
+        {a.slug === 'how-to-measure-a-window-or-door' && (
+          <FieldDiagram type="measure" />
+        )}
+        {a.slug === 'how-long-do-mosquitoes-live' && (
+          <FieldDiagram type="cycle" />
+        )}
+        {a.slug === 'magnetic-retractable-or-zip-screen' && (
+          <FieldDiagram type="choices" />
+        )}
+        <div class="ed-field-notes">
+          <span class="ed-kicker">Field notes</span>
+          <ul>
+            {a.keypoints.map((k) => (
+              <li>{k}</li>
+            ))}
+          </ul>
+        </div>
+        <section id="sources" class="ed-sources">
+          <h2>Sources & further reading</h2>
+          {srcList.map(([name, href]) => (
+            <a href={href} target="_blank" rel="noopener">
+              {name} ↗
+            </a>
+          ))}
+          {[...new Set([a.image, a.second])]
+            .filter((k) => imageCredits[k])
+            .map((k) => (
+              <a href={imageCredits[k]} target="_blank" rel="noopener">
+                Photograph · {k.replaceAll('-', ' ')} ↗
+              </a>
+            ))}
+        </section>
+        <a class="ed-button" href={cta[1]}>
+          {cta[0]} <span>↗</span>
+        </a>
+      </div>
+    </div>
+    <section class="ed-listing">
+      <div class="ed-section-title">
+        <h2>Keep reading</h2>
+        <a href="/blog/">All stories ↗</a>
+      </div>
+      <div class="ed-cards">
+        {related.map((r) => (
+          <StoryCard article={r} />
+        ))}
+      </div>
+    </section>
+    <dialog class="ed-lightbox">
+      <button aria-label="Close image">×</button>
+      <img alt="Enlarged article image" />
+    </dialog>
+  </main>
+  <script>
+    const bar = document.querySelector<HTMLElement>('.ed-progress div')!;
+    function progress() {
+      const b = document.querySelector('.ed-body')!.getBoundingClientRect();
+      bar.style.transform =
+        'scaleX(' +
+        Math.max(
+          0,
+          Math.min(1, (innerHeight - b.top) / (b.height + innerHeight * 0.4)),
+        ) +
+        ')';
+    }
+    window.addEventListener('scroll', progress, { passive: true });
+    progress();
+    const dlg = document.querySelector<HTMLDialogElement>('.ed-lightbox')!;
+    let opener: HTMLElement | null = null;
+    document.querySelectorAll<HTMLButtonElement>('.ed-zoom').forEach((b) =>
+      b.addEventListener('click', () => {
+        opener = b;
+        const img = b.querySelector('img')!,
+          large = dlg.querySelector('img')!;
+        large.src = img.src;
+        large.alt = img.alt;
+        dlg.showModal();
+      }),
+    );
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg || e.target === dlg.querySelector('button'))
+        dlg.close();
+    });
+    dlg.addEventListener('close', () => opener?.focus());
+  </script>
+</Base>

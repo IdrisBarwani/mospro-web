@@ -1,0 +1,148 @@
+---
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import LocationMap from '../components/LocationMap.astro';
+import Base from '../layouts/Base.astro';
+import { products, categories, imagePath } from '../data/products';
+import site from '../data/site.json';
+import { whatsappUrl } from '../lib/wa';
+import '../styles/catalog.css';
+const general = whatsappUrl(
+  'Hello MOSPRO, I would like help choosing a screen for my space.',
+);
+---
+
+<Base
+  title="Contact MOSPRO"
+  description="Talk to MOSPRO in Ongata Rongai about custom screens, product estimates and installation surveys."
+  image={imagePath('catalogue')}
+>
+  <main class="contact-page cat-wrap">
+    <nav class="cat-crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <span>Contact</span>
+    </nav>
+    <div class="contact-grid">
+      <section>
+        <span class="cat-label">Contact MOSPRO</span>
+        <h1>
+          Tell us about
+          <br />
+          <em>your space.</em>
+        </h1>
+        <p class="contact-intro">
+          A photo of your opening and a rough measurement are enough to start a
+          conversation.
+        </p>
+        <ResponsiveImage sizes="(max-width: 740px) calc(100vw - 36px), min(44vw, 634px)"
+          class="contact-photo"
+          src={imagePath('magnetic-lounge')}
+          alt="MOSPRO fitted window screens overlooking a leafy neighbourhood in Kenya"
+        />
+        <LocationMap />
+        <div class="contact-info">
+          <div>
+            <span class="cat-label">Get in touch</span>
+            <p>
+              <a href={'tel:+' + site.whatsapp}>{site.phoneDisplay}</a>
+              <br />
+              <a href={'mailto:' + site.email}>{site.email}</a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="contact-quote">
+        <span class="cat-label">WhatsApp enquiry</span>
+        <h2>Plan a site visit.</h2>
+        <p>Choose an opening and tell us what you have in mind.</p>
+        <form
+          id="contact-quote"
+          action={'https://wa.me/' + site.whatsapp}
+          target="_blank"
+          method="get"
+        >
+          <label>
+            Type of opening
+            <select name="opening">
+              <option>Help me choose</option>
+              {Object.values(categories).map((c) => (
+                <option>{c.name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Product
+            <select name="product">
+              <option>I'd like a recommendation</option>
+              {products.map((p) => (
+                <option>{p.name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Your area <small>(optional)</small>
+            <input
+              name="area"
+              autocomplete="address-level2"
+              maxlength="100"
+              placeholder="Town or neighbourhood"
+            />
+          </label>
+          <label>
+            About your opening <small>(optional)</small>
+            <textarea
+              name="message"
+              rows="3"
+              maxlength="700"
+              placeholder="For example, two bedroom windows, each about 1.2 m wide…"
+            ></textarea>
+          </label>
+          <a
+            href={general}
+            class="cat-btn wa-btn"
+            data-contact-draft
+            target="_blank"
+            rel="noopener"
+          >
+            Message MOSPRO <span>↗</span>
+          </a>
+          <small class="est-note">
+            Review your draft and attach photos in WhatsApp.
+          </small>
+        </form>
+      </section>
+    </div>
+  </main>
+</Base>
+<script>
+  import { whatsappUrl } from '../lib/wa';
+  const form = document.querySelector<HTMLFormElement>('#contact-quote');
+  if (form) {
+    const draft = () => {
+      const fields = new FormData(form);
+      const message = [
+        'Hello MOSPRO, I would like to discuss a site visit.',
+        'Opening: ' + fields.get('opening'),
+        'Product: ' + fields.get('product'),
+        'My area: ' + (fields.get('area') || 'please confirm'),
+        fields.get('message'),
+        'Page: ' + import.meta.env.PUBLIC_SITE_ORIGIN + '/contact/',
+      ]
+        .filter(Boolean)
+        .join('\n');
+      const url = whatsappUrl(message);
+      for (const a of document.querySelectorAll<HTMLAnchorElement>(
+        '[data-contact-draft],[data-global-wa]',
+      ))
+        a.href = url;
+    };
+    form.addEventListener('input', draft);
+    form.addEventListener('change', draft);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      draft();
+      form.querySelector<HTMLAnchorElement>('[data-contact-draft]')?.click();
+    });
+    draft();
+  }
+</script>

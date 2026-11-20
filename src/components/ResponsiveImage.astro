@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { imageAttributes } from '../lib/responsive-images';
+interface Props extends HTMLAttributes<'img'> {
+  src: string;
+  alt: string;
+  sizes: string;
+  frameRatio?: number;
+}
+const { src, sizes, frameRatio, ...attrs } = Astro.props;
+const image = { decoding: 'async' as const, ...attrs, ...imageAttributes(src, sizes, frameRatio), src };
+---
+<img {...image} />

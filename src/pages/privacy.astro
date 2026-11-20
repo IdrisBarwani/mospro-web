@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Privacy and your quote"
+  description="How MOSPRO handles dimensions, WhatsApp enquiries and audio preferences."
+>
+  <main class="privacy">
+    <a href="/">MOSPRO / Home</a>
+    <h1>Privacy and your quote</h1>
+    <h2>Your measurements</h2>
+    <p>
+      The estimator calculates in your browser. When you choose WhatsApp, the
+      link carries your selected product, dimensions and estimate into a message
+      draft. You can edit that draft before sending it.
+    </p>
+    <h2>WhatsApp enquiries</h2>
+    <p>
+      When you open WhatsApp, WhatsApp handles the link and message under its
+      own privacy terms. MOSPRO receives the information you choose to send and
+      can use it to discuss measurements, a site visit or a quotation.
+    </p>
+    <h2>Directions</h2>
+    <p>
+      The local map shows Laiser Hill Academy, the landmark near MOSPRO.
+      “Explore map” loads an interactive map from Google. “Get directions”
+      opens that landmark in Google Maps, where you can choose your starting point.
+    </p>
+    <h2>Sound and music</h2>
+    <p>
+      Your browser remembers your sound and music choices. You can change
+      either one using the speaker and music buttons in the header.
+    </p>
+    <h2>Contact</h2>
+    <p>
+      For a question about an enquiry, email{' '}
+      <a href="mailto:mospro.kenya@gmail.com">mospro.kenya@gmail.com</a>.
+    </p>
+  </main>
+</Base>
+<style>
+  .privacy {
+    max-width: 760px;
+    margin: auto;
+    padding: clamp(40px, 6vw, 90px) 22px;
+  }
+  .privacy h1,
+  .privacy h2 {
+    font-family: var(--display);
+    font-weight: 400;
+  }
+  .privacy h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1;
+    margin: 32px 0;
+  }
+  .privacy h2 {
+    font-size: 34px;
+    margin: 36px 0 8px;
+  }
+  .privacy p {
+    line-height: 1.75;
+    margin: 0;
+  }
+  .privacy a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
