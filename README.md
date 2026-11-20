@@ -1,5 +1,7 @@
 # MOSPRO · Let life in
 
+[Explore the live MOSPRO website](https://mospro-web.netlify.app/) · [Project share image](docs/showcase/social-preview.jpg)
+
 ![The MOSPRO hero with a flying mosquito above a green valley](docs/showcase/hero.jpg)
 
 MOSPRO installs fitted insect screens in Kenya. This site lets a visitor see what a screen changes in a bedroom, explore a material with their fingertips, and take the measurements of an actual opening into a WhatsApp enquiry.
