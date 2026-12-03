@@ -1,6 +1,6 @@
 # MOSPRO · Let life in
 
-[Explore the live MOSPRO website](https://mospro-web.netlify.app/) · [Project share image](docs/showcase/social-preview.jpg)
+[Explore the live MOSPRO website](https://mospro.co.ke/) · [Project share image](docs/showcase/social-preview.jpg)
 
 ![The MOSPRO hero with a flying mosquito above a green valley](docs/showcase/hero.jpg)
 
@@ -17,6 +17,54 @@ The homepage follows one mosquito from the hero through five chapter headings. B
 The net lab puts two virtual materials under the same gesture. One mesh breaks under tension. The other pulls back into shape. The close-up weave responds to a press and release with separate sounds. The header speaker and music note each remember their own setting.
 
 ![Ordinary and resilient fabric responding to a pull](docs/showcase/net-lab.gif)
+
+## The tactile interface · anatomy of a pull
+
+How do you make a sheet of glass feel like a stretched screen? Try a slow pull in the fitted mesh, hold your finger still, then lift. Watch the distance between your fingertip and the strand you grabbed. That growing gap is the visual signature of tension. On a phone with browser vibration support, three progressively longer pulses mark the loading stages. Holding steady gives the hand a quiet interval before the release. [Try the Net Lab](https://mospro.co.ke/#net-lab)
+
+The design takes inspiration from the changing resistance of a PS5 DualSense adaptive trigger and the distinct action cues of OnePlus O-Haptics. MOSPRO translates those ideas into two quantities a web page can control precisely enough to be expressive: **how far the mesh follows** and **when the motor is asked to pulse**. The device determines motor strength.
+
+### Inside the material model
+
+For a drag distance *d* and a mesh panel width *w*, both in CSS pixels, the fitted mesh uses a characteristic length **L = max(90, 0.62w)**. It scales the drag vector by **1 / (1 + d/L)** before distributing displacement across nearby nodes. At a pull of *L*, the target displacement at the grab point is *L/2*. Doubling the pull to *2L* moves that target only to *2L/3*. The fingertip keeps travelling while each extra millimetre buys less stretch. Pinned edges, linked nodes and damping turn that target into the visible motion. [Cloth solver](src/components/home/cloth.ts)
+
+```mermaid
+flowchart TD
+    A[Finger pulls one mesh node] --> B[Measure distance from first contact]
+    B --> C[Fitted mesh]
+    B --> D[Ordinary mesh]
+    C --> E[Reduce displacement as extension grows]
+    E --> F[Neighbours share load · edges stay pinned]
+    F --> G[Lift finger · strands spring back]
+    D --> H[Pull crosses intact links along the cut path]
+    H --> I[Sever links · gap persists until reset]
+    C --> J[Cross a new loading threshold]
+    J --> K[Request one duration-coded pulse]
+    I --> M[Request a two-part tearing pulse]
+```
+
+### A pulse trace from the Net Lab
+
+This trace shows the requested timings for a slow, uninterrupted touch pull on a supporting phone. Each loading cue fires as the gesture enters a higher band. A fast pull can skip a band. [Haptic controller](src/lib/haptics.ts)
+
+```mermaid
+sequenceDiagram
+    participant H as Hand
+    participant N as Fitted mesh
+    participant V as Phone motor
+    H->>N: Touch a strand
+    N->>V: Contact · 40 ms
+    H->>N: Drag through successive load bands
+    N->>V: Tension · 50 ms
+    N->>V: Load · 72 ms
+    N->>V: Limit · 96 ms
+    H->>N: Hold position
+    Note over N,V: No repeated pulse at steady extension
+    H->>N: Release
+    N->>V: Recoil · 52 ms
+```
+
+The same timing vocabulary extends across the interface. A button rebounds over **215 ms** and a touch click requests **58 ms on, 24 ms off, 24 ms on**. Magnetic hover shifts the contents of a primary link while its hit area stays fixed. During finger-driven page scrolling, a light **18 ms** tick requires at least **120 CSS pixels** of travel and **185 ms** since the last scroll cue. Crossing a story landmark has its own double pulse. Lifting the finger silences the scroll texture even while the page coasts. The visual responses also work on devices without the Vibration API. [Control motion](src/lib/control-motion.ts) · [Story landmarks](src/components/home/story.ts)
 
 ## From an opening to an enquiry
 
