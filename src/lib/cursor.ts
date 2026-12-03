@@ -337,25 +337,4 @@ export function installSwarm() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
   });
-  // Move the contents only. The anchor's tap and focus target stays fixed.
-  for (const button of document.querySelectorAll<HTMLElement>(
-    '.story-btn,.nav-quote,.wa-btn',
-  )) {
-    button.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const rect = button.getBoundingClientRect();
-      button.style.setProperty(
-        '--lean-x',
-        ((e.clientX - rect.left) / rect.width - 0.5) * 6 + 'px',
-      );
-      button.style.setProperty(
-        '--lean-y',
-        ((e.clientY - rect.top) / rect.height - 0.5) * 5 + 'px',
-      );
-    });
-    button.addEventListener('pointerleave', () => {
-      button.style.removeProperty('--lean-x');
-      button.style.removeProperty('--lean-y');
-    });
-  }
 }

@@ -1,4 +1,5 @@
 import { playMaterialSound, unlockMaterialAudio } from './material-sound';
+import { tactile } from '../../lib/haptics';
 
 type Point = {
   x: number;
@@ -37,9 +38,11 @@ export function netLab(canvas: HTMLCanvasElement) {
     cutX = 0,
     cutY = 0;
   let pointer: number | null = null;
-  const status = canvas
-    .closest('.lab-panel')
-    ?.querySelector<HTMLElement>('.cloth-status');
+  let gesture: Event | undefined;
+  let tensionLevel = 0;
+  const panel = canvas.closest('.lab-panel')!;
+  const status = panel.querySelector<HTMLElement>('.cloth-status');
+  const holdControl = panel.querySelector<HTMLInputElement>('[data-hold-net]');
   function setup() {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
@@ -77,7 +80,10 @@ export function netLab(canvas: HTMLCanvasElement) {
     }
     lastRip = -Infinity;
     pointer = null;
+    gesture = undefined;
     hold = false;
+    auto = 0;
+    if (holdControl) holdControl.checked = false;
     index = -1;
     dirty = true;
     if (status) status.textContent = '';
@@ -102,6 +108,9 @@ export function netLab(canvas: HTMLCanvasElement) {
   function solver() {
     const dx = dragX - startX,
       dy = dragY - startY;
+    const distance = Math.hypot(dx, dy);
+    // The fitted mesh gains stiffness with extension while its edges stay pinned.
+    const travel = ordinary ? 1 : 1 / (1 + distance / Math.max(90, w * 0.62));
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
       if (p.pin) continue;
@@ -118,12 +127,18 @@ export function netLab(canvas: HTMLCanvasElement) {
             p.oy - points[index].oy,
           ),
           weight = Math.exp(-(dist * dist) / 1250);
-        p.x += (p.ox + dx * weight - p.x) * 0.38;
-        p.y += (p.oy + dy * weight - p.y) * 0.38;
+        p.x += (p.ox + dx * travel * weight - p.x) * 0.38;
+        p.y += (p.oy + dy * travel * weight - p.y) * 0.38;
       }
     }
     let newTear = false;
-    const distance = Math.hypot(dx, dy);
+    if (hold && !ordinary && gesture) {
+      const level = Math.min(3, Math.floor(distance / Math.max(24, w * 0.105)));
+      if (level > tensionLevel) {
+        tensionLevel = level;
+        tactile((['contact', 'tension', 'load', 'limit'] as const)[level], gesture);
+      }
+    }
     const cut = ordinary && hold && distance > 27;
     const nextX = startX + dx * 0.72;
     const nextY = startY + dy * 0.72;
@@ -171,6 +186,7 @@ export function netLab(canvas: HTMLCanvasElement) {
       if (now - lastRip > 115) {
         lastRip = now;
         playMaterialSound('tear');
+        if (gesture) tactile('tear', gesture);
       }
       if (status) status.textContent = 'Mesh torn';
     }
@@ -192,15 +208,19 @@ export function netLab(canvas: HTMLCanvasElement) {
       solver();
       paint();
       dirty = false;
-      if (!hold) steps--;
+      if (!hold || holdControl?.checked) steps = Math.max(0, steps - 1);
     }
-    if (hold || steps > 0 || auto) wake();
+    if ((hold && !holdControl?.checked) || steps > 0 || auto) wake();
   }
   function wake() {
     if (!frame && active && !document.hidden)
       frame = requestAnimationFrame(render);
   }
-  function grab(x: number, y: number) {
+  function grab(x: number, y: number, event?: Event) {
+    if (holdControl) holdControl.checked = false;
+    if (!ordinary && status) status.textContent = '';
+    gesture = event;
+    tensionLevel = 0;
     cutX = startX = dragX = x;
     cutY = startY = dragY = y;
     let best = Infinity;
@@ -221,10 +241,16 @@ export function netLab(canvas: HTMLCanvasElement) {
   function release(audible = true) {
     if (!hold) return;
     hold = false;
+    if (holdControl) holdControl.checked = false;
     pointer = null;
     auto = 0;
     steps = 62;
-    if (!ordinary && audible) playMaterialSound('stretch');
+    if (!ordinary && audible) {
+      playMaterialSound('stretch');
+      if (gesture && Math.hypot(dragX - startX, dragY - startY) >= 8)
+        tactile('release', gesture);
+    }
+    gesture = undefined;
     if (!ordinary && status) status.textContent = 'Mesh released';
     wake();
   }
@@ -264,28 +290,52 @@ export function netLab(canvas: HTMLCanvasElement) {
     pointer = e.pointerId;
     canvas.setPointerCapture(e.pointerId);
     auto = 0;
-    grab(...xy(e));
+    grab(...xy(e), e);
+    tactile('contact', e);
   });
   canvas.addEventListener('pointermove', (e) => {
     if (pointer !== e.pointerId) return;
+    gesture = e;
     [dragX, dragY] = xy(e);
     wake();
   });
   canvas.addEventListener('pointerup', (e) => {
     if (pointer !== e.pointerId) return;
+    gesture = e;
     [dragX, dragY] = xy(e);
     solver(); // Some short touch/mouse pulls finish between consecutive frames.
     release();
   });
-  const cancel = () => release(false);
+  const cancel = (e: PointerEvent) => {
+    if (pointer === e.pointerId) release(false);
+  };
   canvas.addEventListener('pointercancel', cancel);
   canvas.addEventListener('lostpointercapture', cancel);
+  holdControl?.addEventListener('change', (event) => {
+    if (!('switch' in HTMLInputElement.prototype))
+      tactile(holdControl.checked ? 'tension' : 'release', event);
+    unlockMaterialAudio();
+    if (!holdControl.checked) {
+      release();
+      return;
+    }
+    if (!w || !h) setup();
+    auto = 0;
+    pointer = null;
+    grab(...demonstrationPoint());
+    holdControl.checked = true;
+    dragX = startX + w * 0.19;
+    dragY = startY + h * 0.24;
+    if (status) status.textContent = 'Mesh held under tension';
+    paint();
+    wake();
+  });
   document
     .querySelector('[data-pull="' + kind + '"]')
-    ?.addEventListener('click', () => {
+    ?.addEventListener('click', (e) => {
       if (!w || !h) setup();
       unlockMaterialAudio();
-      grab(...demonstrationPoint());
+      grab(...demonstrationPoint(), e);
       dragX = startX + w * 0.16;
       dragY = startY + h * 0.14;
       solver();
@@ -295,9 +345,10 @@ export function netLab(canvas: HTMLCanvasElement) {
     });
   document
     .querySelector('[data-reset="' + kind + '"]')
-    ?.addEventListener('click', () => {
+    ?.addEventListener('click', (e) => {
       auto = 0;
       setup();
+      tactile('latch', e);
       if (status) status.textContent = 'Mesh reset';
       steps = 8;
       wake();
@@ -311,12 +362,15 @@ export function netLab(canvas: HTMLCanvasElement) {
     if (active) {
       steps = 6;
       wake();
-    } else if (frame) {
+    } else {
       release(false);
       cancelAnimationFrame(frame);
       frame = 0;
     }
   });
-  io.observe(canvas);
-  document.addEventListener('visibilitychange', wake);
+  io.observe(panel);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) release(false);
+    else wake();
+  });
 }

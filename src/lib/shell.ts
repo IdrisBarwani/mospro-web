@@ -1,3 +1,5 @@
+import { tactile } from './haptics';
+import { installControlMotion } from './control-motion';
 import { installMusic } from './music';
 
 const header = document.querySelector<HTMLElement>('.site-header')!;
@@ -77,7 +79,17 @@ window.addEventListener('pageshow', (event) => {
 });
 refreshAudioButtons();
 installMusic();
+installControlMotion();
 
 if (document.querySelector('main')) {
   import('./cursor').then(({ installSwarm }) => installSwarm());
 }
+
+
+// Let material demonstrations supply feedback at their own physical milestones.
+document.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return;
+  const control = event.target.closest('button, a[href], summary, [role="button"]');
+  if (!control || control.matches(':disabled, [aria-disabled="true"], [data-pull], [data-reset], [data-compare], #tear-receipt, [data-orbit-surface]')) return;
+  tactile('latch', event);
+}, {capture: true});

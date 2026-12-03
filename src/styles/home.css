@@ -822,6 +822,21 @@
 .lab-panel footer {
   justify-content: flex-start;
   gap: 16px;
+  flex-wrap: wrap;
+}
+.net-hold {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.net-hold input {
+  appearance: auto;
+  accent-color: #94b88a;
+  margin: 0;
 }
 .lab-panel footer button,
 .lab-weave button {

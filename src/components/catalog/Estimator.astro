@@ -132,6 +132,7 @@ const draft = whatsappUrl(
   </div>
 </section>
 <script>
+  import { tactile } from '../../lib/haptics';
   import { estimate, formatMoney } from '../../lib/estimate';
   import { whatsappUrl } from '../../lib/wa';
   import { categories, type Category } from '../../data/products';
@@ -289,8 +290,18 @@ const draft = whatsappUrl(
     };
     el.addEventListener('input', (evt) => {
       const t = evt.target as HTMLInputElement;
-      if (t.dataset.dim)
-        input(t.dataset.dim).value = Number(t.value).toFixed(2);
+      if (t.dataset.dim) {
+        const dimension = input(t.dataset.dim);
+        const previous = dimension.valueAsNumber;
+        const next = t.valueAsNumber;
+        dimension.value = next.toFixed(2);
+        // Tick when the thumb reaches a half-metre mark from either direction.
+        const mark = next > previous ? Math.floor : Math.ceil;
+        if (previous !== next && (mark(previous * 2) !== mark(next * 2) ||
+            next === Number(t.min) || next === Number(t.max))) {
+          tactile('detent', evt);
+        }
+      }
       update();
     });
     el.addEventListener('change', update);

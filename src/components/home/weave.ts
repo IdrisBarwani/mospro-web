@@ -1,4 +1,5 @@
 import { playMaterialSound, unlockMaterialAudio } from './material-sound';
+import { tactile } from '../../lib/haptics';
 
 type Fibre = { u: number; v: number; x: number; y: number; shade: number };
 const bands = 6;
@@ -19,6 +20,8 @@ export function startWeave(canvas: HTMLCanvasElement) {
     rows = 0;
   let fibres: Fibre[] = [];
   let finger: number | null = null;
+  let gesture: Event | undefined;
+  let lastTickX = 0, lastTickY = 0;
   let anchorX = 0,
     anchorY = 0,
     goalX = 0,
@@ -245,21 +248,29 @@ export function startWeave(canvas: HTMLCanvasElement) {
     if (visible && !frame && !document.hidden)
       frame = requestAnimationFrame(step);
   }
-  function begin(cx: number, cy: number) {
+  function begin(cx: number, cy: number, event: Event) {
     unlockMaterialAudio();
     playMaterialSound('press');
+    gesture = event;
+    tactile('contact', event);
+    lastTickX = cx;
+    lastTickY = cy;
     anchorX = x = goalX = cx;
     anchorY = y = goalY = cy;
     goalDepth = 1;
     lastFrame = performance.now();
     wake();
   }
-  function end(audible: boolean) {
+  function end(audible: boolean, event = gesture) {
     if (!goalDepth) return;
     goalDepth = 0;
     finger = null;
     demoEnd = 0;
-    if (audible) playMaterialSound('lift');
+    if (audible) {
+      playMaterialSound('lift');
+      if (event) tactile('release', event);
+    }
+    gesture = undefined;
     wake();
   }
   function position(e: PointerEvent) {
@@ -276,25 +287,33 @@ export function startWeave(canvas: HTMLCanvasElement) {
     finger = e.pointerId;
     demoEnd = 0;
     canvas.setPointerCapture(finger);
-    begin(...position(e));
+    begin(...position(e), e);
   });
   canvas.addEventListener('pointermove', (e) => {
     if (finger !== e.pointerId) return;
     [goalX, goalY] = position(e);
+    // A light tick when the finger has traversed a few visible yarns.
+    if (Math.hypot(goalX - lastTickX, goalY - lastTickY) >= 3 * pitch) {
+      tactile('detent', e);
+      lastTickX = goalX;
+      lastTickY = goalY;
+    }
     wake();
   });
   canvas.addEventListener('pointerup', (e) => {
-    if (finger === e.pointerId) end(true);
+    if (finger === e.pointerId) end(true, e);
   });
-  const cancel = () => end(false);
+  const cancel = (e: PointerEvent) => {
+    if (finger === e.pointerId) end(false);
+  };
   canvas.addEventListener('lostpointercapture', cancel);
   canvas.addEventListener('pointercancel', cancel);
   document
     .querySelector('[data-pull="weave"]')
-    ?.addEventListener('click', () => {
+    ?.addEventListener('click', (e) => {
       if (finger !== null) return;
       if (!width || !height) arrange();
-      begin(width * 0.5, height * 0.55);
+      begin(width * 0.5, height * 0.55, e);
       goalX += pitch * 1.75;
       goalY -= pitch * 0.7;
       demoEnd = performance.now() + 450;

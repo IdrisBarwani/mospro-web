@@ -425,6 +425,12 @@ const stories = ['how-long-does-a-moth-live', 'how-long-do-mosquitoes-live', 'wh
               </button>
               <button data-reset={id}>Reset</button>
               <span class="cloth-status" aria-live="polite"></span>
+              {id === 'resilient' && (
+                <label class="net-hold">
+                  <input type="checkbox" role="switch" {...{switch: true}} data-hold-net />
+                  Hold net stretched
+                </label>
+              )}
             </footer>
           </div>
         ))}

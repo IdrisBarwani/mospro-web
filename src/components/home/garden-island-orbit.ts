@@ -1,3 +1,4 @@
+import { tactile } from '../../lib/haptics';
 type IslandView = {
   draw(yaw: number, elevation: number): void;
   dispose(): void;
@@ -154,6 +155,7 @@ export function observeGardenIsland(host: HTMLElement) {
           if (e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) * 1.2)
             return;
           drag.moved = true;
+          tactile('contact', e);
           discardClick = true;
           surface.setPointerCapture(e.pointerId);
           reset.hidden = false;
@@ -206,6 +208,7 @@ export function observeGardenIsland(host: HTMLElement) {
         return;
       }
       const rect = surface.getBoundingClientRect();
+      tactile('detent', e);
       turn(
         e.detail && e.clientX < rect.left + rect.width / 2
           ? -Math.PI / 5

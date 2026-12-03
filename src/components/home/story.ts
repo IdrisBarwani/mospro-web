@@ -1,4 +1,5 @@
 import savings from '../../data/savings.json';
+import { scrollCue, tactile } from '../../lib/haptics';
 import { whatsappUrl } from '../../lib/wa';
 import { netLab } from './cloth';
 import { installTour } from './tour';
@@ -23,6 +24,7 @@ const beatButtons = $$<HTMLButtonElement>('[data-beat]');
 let currentBeat = -1;
 function setBeat(i: number) {
   if (i === currentBeat) return;
+  if (currentBeat >= 0) scrollCue('chapter');
   currentBeat = i;
   const [label, first, second, description] = beats[i];
   $('[data-hero-label]').textContent = label;
@@ -134,6 +136,7 @@ const chapEye = new IntersectionObserver(
       if (!e.isIntersecting) continue;
       const index = sceneAnchors.indexOf(e.target as HTMLElement);
       if (index >= 0) {
+        scrollCue('chapter');
         dockLabel.textContent =
           (index + 1).toString().padStart(2, '0') + ' / 12';
       }
@@ -256,9 +259,24 @@ function setCompare(n: number) {
   range.value = String(n);
   range.setAttribute('aria-valuetext', n + ' percent without a screen');
 }
-range.addEventListener('input', () => setCompare(Number(range.value)));
+let comparisonStop = Math.round(Number(range.value) / 25);
+range.addEventListener('input', event => {
+  const value = Number(range.value);
+  const stop = Math.round(value / 25);
+  // Give the reveal five tactile landmarks, with room to move between them.
+  if (Math.abs(value - comparisonStop * 25) >= 23 && stop !== comparisonStop) {
+    tactile('detent', event);
+    comparisonStop = stop;
+  }
+  setCompare(value);
+});
 $$('[data-compare]').forEach((b) =>
-  b.addEventListener('click', () => setCompare(Number(b.dataset.compare))),
+  b.addEventListener('click', event => {
+    const value = Number(b.dataset.compare);
+    if (Number(range.value) !== value) tactile('latch', event);
+    comparisonStop = value / 25;
+    setCompare(value);
+  }),
 );
 new IntersectionObserver(
   ([e]) => {
@@ -337,6 +355,7 @@ function syncLandscape() {
   life.classList.toggle('is-paused', lifePause);
 }
 function setMood(i: number) {
+  if (mood !== (i + 4) % 4) scrollCue('chapter');
   mood = (i + 4) % 4;
   const b = moodButtons[mood];
   life.dataset.mood = b.dataset.moodId || 'morning';
@@ -501,7 +520,7 @@ $$('[data-months]').forEach((b) =>
     receiptState();
   }),
 );
-function tearOff() {
+function tearOff(event: Event) {
   if (tearTimer) return;
   if (monthly.value === '' || !monthly.validity.valid) {
     monthly.focus();
@@ -511,6 +530,7 @@ function tearOff() {
   }
   unlockMaterialAudio();
   playMaterialSound('paper');
+  tactile('paper', event);
   receipt.style.transform = '';
   receipt.classList.add('falling');
   tearTimer = window.setTimeout(
@@ -528,6 +548,7 @@ function tearOff() {
 tear.addEventListener('click', tearOff);
 let pullY = 0;
 receipt.addEventListener('pointerdown', (e) => {
+  if (!e.isPrimary || e.button !== 0) return;
   receipt.setPointerCapture(e.pointerId);
   pullY = e.clientY;
 });
@@ -539,7 +560,8 @@ receipt.addEventListener('pointermove', (e) => {
   }
 });
 receipt.addEventListener('pointerup', (e) => {
-  if (e.clientY - pullY > 28) tearOff();
+  if (!receipt.hasPointerCapture(e.pointerId)) return;
+  if (e.clientY - pullY > 28) tearOff(e);
   receipt.style.transform = '';
 });
 receipt.addEventListener('pointercancel', () => (receipt.style.transform = ''));

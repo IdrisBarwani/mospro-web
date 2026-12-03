@@ -522,3 +522,7 @@ html[data-music='off'] [data-audio-toggle='music'] svg > :not(.audio-off-mark) {
     transition: translate 0.13s ease-out;
   }
 }
+
+:where(button, summary, [role="button"], .story-btn, .nav-quote, .cat-btn, .ed-btn):active {
+  scale: .96;
+}

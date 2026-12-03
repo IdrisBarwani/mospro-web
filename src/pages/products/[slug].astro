@@ -120,16 +120,17 @@ const shots = [
                   <small>Opening illustration</small>
                   <span data-opening-size>1.20 × 1.50 m</span>
                 </div>
-                <button
-                  data-operate
-                  data-action={p.action}
-                  data-open={p.open}
-                  data-closed={p.closed}
-                  type="button"
-                  aria-pressed="false"
-                >
-                  {p.action} ↗
-                </button>
+                <label class="operation-switch">
+                  <input
+                    type="checkbox"
+                    {...{ switch: true }}
+                    role="switch"
+                    data-operate
+                    data-open={p.open}
+                    data-closed={p.closed}
+                  />
+                  {p.open}
+                </label>
               </div>
               <span class="visually-hidden" aria-live="polite" data-op-state>
                 {p.closed}
@@ -201,6 +202,8 @@ const shots = [
   </main>
 </Base>
 <script>
+  import { tactile } from '../../lib/haptics';
+
   const trigger =
       document.querySelector<HTMLAnchorElement>('[data-photo-open]'),
     hero = document.querySelector<HTMLImageElement>('[data-main-photo]'),
@@ -229,14 +232,25 @@ const shots = [
     if (e.target === lightbox || (e.target as HTMLElement).closest('button'))
       lightbox.close();
   });
-  const operate = document.querySelector<HTMLButtonElement>('[data-operate]');
-  operate?.addEventListener('click', () => {
+  const operate = document.querySelector<HTMLInputElement>('[data-operate]');
+  if (operate) {
     const demo = operate.closest<HTMLElement>('[data-operation]')!;
-    const open = demo.classList.toggle('is-open');
-    operate.setAttribute('aria-pressed', String(open));
-    operate.textContent = open ? 'Reset view ↺' : operate.dataset.action + ' ↗';
-    demo.querySelector('[data-op-state]')!.textContent = (
-      open ? operate.dataset.open : operate.dataset.closed
-    )!;
-  });
+    const nativeSwitch = 'switch' in HTMLInputElement.prototype;
+    const magnetic = demo.classList.contains('op-magnetic') || demo.classList.contains('op-curtain');
+    const syncOperation = () => {
+      demo.classList.toggle('is-open', operate.checked);
+      demo.querySelector('[data-op-state]')!.textContent = (
+        operate.checked ? operate.dataset.open : operate.dataset.closed
+      )!;
+    };
+    operate.addEventListener('change', (event) => {
+      syncOperation();
+      // A genuine system switch provides its own feedback on supported iPhones.
+      if (!nativeSwitch && !demo.classList.contains('op-grille')) {
+        tactile(operate.checked ? 'release' : magnetic ? 'latch' : 'detent', event);
+      }
+    });
+    window.addEventListener('pageshow', syncOperation);
+    syncOperation();
+  }
 </script>
